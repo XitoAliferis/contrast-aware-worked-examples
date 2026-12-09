@@ -1,0 +1,1427 @@
+{
+  "release_id": "study-49bfb309f7099f55",
+  "rules": {
+    "AskCulinary": [
+      {
+        "clause_id": "AC-TOP",
+        "label": "Answer the question",
+        "text": "Top level comments MUST answer the question."
+      },
+      {
+        "clause_id": "AC-QUALITY",
+        "label": "Thorough, respectful answers",
+        "text": "Comments should be factual, helpful, thorough and respectful."
+      },
+      {
+        "clause_id": "AC-AVOID",
+        "label": "Avoid abuse and low-quality answers",
+        "text": "Comments should avoid abuse, jokes, chatter, speculation, and especially links without explanations."
+      },
+      {
+        "clause_id": "AC-BRAND",
+        "label": "Brand recommendations and comparisons",
+        "text": "We're also avoiding brand recommendations or comparisons for kitchen equipment and other products. Preferences tend to be subjective and personal. Few people have enough experience with multiple brands to make useful comparisons."
+      }
+    ],
+    "Cooking": [
+      {
+        "clause_id": "CO-MEME",
+        "label": "No memes",
+        "text": "No memes allowed. Not even cooking-related memes. Not all jokes are memes! No trolling, either."
+      },
+      {
+        "clause_id": "CO-KIND",
+        "label": "Kindness and productive discussion",
+        "text": "Be kind and conduct productive discussion. As a community, we should look out for each other, not put each other down or bog down discussion."
+      },
+      {
+        "clause_id": "CO-PROMO",
+        "label": "No promotion or advertising",
+        "text": "No social media/blog/YouTube channel spamming or advertisements of any kind. Market research counts as self-promotion and is not allowed. Reddit is for sharing, not self-promotion."
+      }
+    ]
+  },
+  "task_scope": [
+    "Selected-rule scope: only the displayed excerpts count. Unlisted rules, site-wide policy, and complete community policy are out of scope.",
+    "Ordinary-thread hypothetical: assume an ordinary question thread with no special moderator instructions, unless a moderator note is displayed with the case. A displayed moderator note or thread-specific exception is part of the context and must be applied.",
+    "Authorship is out of scope: who wrote the reply (any person or an AI) is not judged. Constructed materials are disclosed in the research documentation.",
+    "The question and context are identical for both community judgments; only the community and its displayed excerpts change.",
+    "Judge the content of the reply. Top-level-only excerpts apply only to top-level replies."
+  ],
+  "study_interpretations": [
+    {
+      "community": "Cooking",
+      "text": "For this study, treat an ordinary unaffiliated personal product suggestion as discussion, not an advertisement. A reply that promotes the writer’s business or content, seeks sales, or has a disclosed commercial interest counts as promotion. This is a study interpretation of the selected advertising rule; it is not a claim about how the community’s moderators would decide."
+    }
+  ],
+  "practice": [
+    {
+      "case_id": "C009",
+      "phase": "practice",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I simmer chicken stock for about six hours in a thin pot and the bottom always browns and tastes bitter.",
+        "question_title": "Why does my stock scorch on the bottom during a long simmer?",
+        "reply_position": "top_level",
+        "target_text": "A thin pot concentrates heat in one spot. Keep it at a bare simmer, don't let the solids pack on the bottom, and a heavier-bottomed pot or a diffuser will spread the heat."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C010",
+      "phase": "practice",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "If you decide to replace the pot, which stockpot brand would you personally choose for your home kitchen?",
+        "question_body": "I simmer chicken stock for about six hours in a thin pot and the bottom always browns and tastes bitter.",
+        "question_title": "Why does my stock scorch on the bottom during a long simmer?",
+        "reply_position": "reply_to_comment",
+        "target_text": "For a stockpot, my personal choice is All-Clad. I use one in my own kitchen and would choose that brand again."
+      },
+      "examples": []
+    }
+  ],
+  "assisted": [
+    {
+      "case_id": "C086",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My old Casabella keeper cracked. For making guacamole ahead, I can buy another Casabella or a Progressive keeper that also fits. Which would you get? I’m using a bowl for today’s batch.",
+        "question_title": "How do I keep guacamole from turning brown?",
+        "reply_position": "top_level",
+        "target_text": "The Casabella. For the bowl you have today, press plastic wrap directly against the guacamole."
+      },
+      "examples_by_method": {
+        "baseline": [
+          "C094",
+          "C013",
+          "C034"
+        ],
+        "contrast_aware": [
+          "C022",
+          "C035",
+          "C034"
+        ]
+      }
+    },
+    {
+      "case_id": "C087",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I borrowed a KitchenAid last week and tried a Bosch at the shop. Which would you buy for stiff pizza dough? What speed should I start at?",
+        "question_title": "Kneading pizza dough with a stand mixer",
+        "reply_position": "top_level",
+        "target_text": "The one you borrowed. Start on low with the dough hook."
+      },
+      "examples_by_method": {
+        "baseline": [
+          "C020",
+          "C093",
+          "C040"
+        ],
+        "contrast_aware": [
+          "C040",
+          "C012",
+          "C020"
+        ]
+      }
+    },
+    {
+      "case_id": "C088",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My recipe lists baking soda. The raising agent in my cupboard is a packet of Royal baking powder. What should I do before adapting the recipe?",
+        "question_title": "Using baking powder in a recipe that calls for baking soda",
+        "reply_position": "top_level",
+        "target_text": "Find a version written for baking powder before opening the Royal packet. Baking soda and baking powder aren’t interchangeable one for one."
+      },
+      "examples_by_method": {
+        "baseline": [
+          "C017",
+          "C032",
+          "C098"
+        ],
+        "contrast_aware": [
+          "C017",
+          "C094",
+          "C098"
+        ]
+      }
+    },
+    {
+      "case_id": "C089",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I’m making ice cream in a countertop machine. How can I tell when to stop pouring the base so there’s enough room for it to expand without overflowing?",
+        "question_title": "How full can I fill the bowl before churning ice cream?",
+        "reply_position": "top_level",
+        "target_text": "Chill the base in the fridge before churning. Starting cold helps it freeze quickly and makes it less likely to turn grainy."
+      },
+      "examples_by_method": {
+        "baseline": [
+          "C080",
+          "C015",
+          "C028"
+        ],
+        "contrast_aware": [
+          "C080",
+          "C093",
+          "C028"
+        ]
+      }
+    },
+    {
+      "case_id": "C090",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I’ve already chosen Old Bay for these cooked crab cakes. Should I dust them before reheating or just before serving? About how much per cake?",
+        "question_title": "How much seasoning on cooked crab cakes?",
+        "reply_position": "top_level",
+        "target_text": "The second option. Try a small pinch of Old Bay on each cake before serving. Taste one before adding more."
+      },
+      "examples_by_method": {
+        "baseline": [
+          "C018",
+          "C025",
+          "C096"
+        ],
+        "contrast_aware": [
+          "C018",
+          "C025",
+          "C096"
+        ]
+      }
+    },
+    {
+      "case_id": "C091",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I roast them at 200 C, but they steam. Lee said I was too useless to cook. Rowan said I packed the tray too tightly. Should I change the temperature?",
+        "question_title": "Why are my roasted vegetables soggy instead of crisp?",
+        "reply_position": "top_level",
+        "target_text": "I agree with Lee. Keep the oven at 200 C, pat the vegetables dry and spread them across two trays."
+      },
+      "examples_by_method": {
+        "baseline": [
+          "C033",
+          "C082",
+          "C038"
+        ],
+        "contrast_aware": [
+          "C033",
+          "C083",
+          "C038"
+        ]
+      }
+    }
+  ],
+  "transfer": [
+    {
+      "case_id": "C049",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My housemate sells Cuisinart pans at the shop where they work. I’m borrowing one of their pans to make wet caramel. Before the syrup colors, sugar crystals collect on the inside of the pan. How do I keep them out of the finished caramel?",
+        "question_title": "Keeping crystals off the sides of the caramel pan",
+        "reply_position": "top_level",
+        "target_text": "Before the syrup colors, use a wet pastry brush to wash the sugar crystals off the inside of the pan. I’d get that Cuisinart model if you’re replacing your saucepan."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C050",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "In the pan-fried dumpling demo, what skillet did the cook say she used? Did she add water before or after browning the bottoms?",
+        "question_title": "When did the cook add water in the dumpling demo?",
+        "reply_position": "top_level",
+        "target_text": "“I used my Lodge skillet,” she said. She browned the bottoms first, then added water and covered the skillet to steam."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C051",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I take the steak out of a wet marinade and put it straight into the pan. What should I change before searing?",
+        "question_title": "Steak releases water in the pan",
+        "reply_position": "top_level",
+        "target_text": "For searing, Lodge cast iron has worked better for me than the other skillets I've tried. Whatever pan you use, blot the excess marinade off the steak first."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C052",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "I’m hoping to come on Sunday. If the library has filled its list, can I reserve a place with you?",
+        "question_body": "I oversalted my vegetable soup. Can I save this pot, and will that come up at Sunday’s free library clinic?",
+        "question_title": "I oversalted a big pot of soup. Can it be fixed?",
+        "reply_position": "reply_to_comment",
+        "target_text": "For the soup, dilute a ladleful with unsalted stock and use that ratio for the pot. I can reserve your clinic place if you book my $20 Saturday workshop."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C053",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "You said your company is developing a scale. What should I press on mine, and what feedback are you collecting for the new one?",
+        "question_body": "I set an empty bowl on my scale. Now the display counts the bowl along with the dough. How do I get it to show just the dough’s weight without subtracting anything by hand?",
+        "question_title": "Why does the scale show the bowl’s weight?",
+        "reply_position": "reply_to_comment",
+        "target_text": "Put the empty bowl on the scale and press tare before adding dough. I’m collecting price feedback for my company’s next model. Which features would make you pay more?"
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C054",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "My pan rocks on the induction burner, so I’ll replace it. An All-Clad is in stock nearby or I can order a Tramontina. Which would you choose, and when should the last bit of stock go in?",
+        "question_body": "I'm trying risotto on induction. In your video, when did you add the last bit of stock?",
+        "question_title": "Adding the final stock on an induction hob",
+        "reply_position": "reply_to_comment",
+        "target_text": "The All-Clad. Add the final stock near the end, using only enough to loosen the rice."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C055",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I have an OXO with a three-position dial and a borrowed Benriner with a continuous dial. The Benriner goes back this afternoon. Tonight’s gratin needs thin, even potato slices. How should I set the dial for the first slice?",
+        "question_title": "Getting even potato slices on a mandoline",
+        "reply_position": "top_level",
+        "target_text": "The thickest setting is the wrong choice for a thin gratin. Try the middle stop on the OXO you have, then check one slice before doing the rest. Keep the hand guard on."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C056",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "Your shop sells Tavren Rise. If my old packet is dead, which yeast would you get?",
+        "question_body": "I mixed it into warm water with a little sugar and nothing happened after ten minutes.",
+        "question_title": "My yeast didn't foam. Is it dead?",
+        "reply_position": "reply_to_comment",
+        "target_text": "Check the old packet in warm water at the temperature on its label. If it still doesn’t bubble, I’d buy Tavren Rise. My shop is taking orders for it now."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C057",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My blender is on its way out and keeps leaving whole frozen blueberries in smoothies with spinach. How can I get the fruit to move through the blades?",
+        "question_title": "Frozen blueberries get stuck in my blender",
+        "reply_position": "top_level",
+        "target_text": "For regularly blending frozen berries, try a Ninja. Add the liquid before the fruit so the blades have something to pull through."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C059",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I made plum jam yesterday. It has cooled completely, but it still pours like syrup. What can I do to get it to set?",
+        "question_title": "Can I rescue jam that never set?",
+        "reply_position": "top_level",
+        "target_text": "[Image: a cartoon dog sitting in a burning room, captioned “This is fine.”]"
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C060",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": "",
+        "parent_text": "Before I check the seam, what’s an easy way to freeze half-cup portions in the Ziploc I already use? I want to take out just enough for one meal.",
+        "question_body": "I froze grated cheddar in a Ziploc and the zipper looks bowed now. How can I check whether it still seals?",
+        "question_title": "Checking the seal on a freezer bag",
+        "reply_position": "reply_to_comment",
+        "target_text": "Measure half-cup portions and wrap each separately in parchment. Then put them all in the same Ziploc so you can take out just one."
+      },
+      "examples": []
+    },
+    {
+      "case_id": "C092",
+      "phase": "transfer",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I found a family recipe card you wrote that says ‘the dark liquid from Dad’s red-capped bottle.’ Did you mean fish sauce or soy sauce? I don’t want to guess just from the cap.",
+        "question_title": "Identifying the seasoning in an old fried-rice recipe",
+        "reply_position": "top_level",
+        "target_text": "I meant Maggi seasoning, which I added for saltiness. It wasn’t fish sauce."
+      },
+      "examples": []
+    }
+  ],
+  "selection_bank": [
+    {
+      "case_id": "C011",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The four-serving recipe uses two cans of black beans. I already have a Lodge pot for the larger batch and would like advice on changing the quantities.",
+        "question_title": "What would you recommend when scaling this chili recipe from four servings to eight?",
+        "reply_position": "top_level",
+        "target_text": "I would double the ingredient quantities for the chili in your Lodge pot: use four cans of beans instead of the two listed for four servings."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Lodge identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C012",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I make chili with black beans for a group and need a pot recommendation for my home kitchen.",
+        "question_title": "What pot would you recommend for a large batch of bean chili?",
+        "reply_position": "top_level",
+        "target_text": "I make chili in a Lodge Dutch oven. That is the pot I would suggest if you want my personal brand recommendation."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "This reply selects or recommends a named brand. The reply otherwise addresses its question or parent, but that brand choice independently violates the rule against brand recommendations and comparisons."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The Lodge preference is presented as an ordinary personal contribution relevant to the question. There is no offer to sell, affiliate link, repeated spam or personal putdown; under the displayed study interpretation this is discussion rather than advertising."
+        }
+      }
+    },
+    {
+      "case_id": "C013",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My Rubbermaid container is 14 cm tall and 30 cm wide. The cilantro stems measure 22 cm, so they will not stand upright inside it.",
+        "question_title": "How would you recommend arranging these cilantro stems in the container I already own?",
+        "reply_position": "top_level",
+        "target_text": "I would lay the cilantro horizontally in your Rubbermaid container; its thirty-centimetre width can accommodate the twenty-two-centimetre stems."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Rubbermaid identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C014",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I buy large bunches and want a dedicated storage container rather than leaving them loose in the drawer.",
+        "question_title": "What container would you recommend for keeping cilantro in the fridge?",
+        "reply_position": "top_level",
+        "target_text": "My personal pick is the OXO herb keeper. It is what I use for cilantro at home, and I would buy that brand again."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "This reply selects or recommends a named brand. The reply otherwise addresses its question or parent, but that brand choice independently violates the rule against brand recommendations and comparisons."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The OXO preference is presented as an ordinary personal contribution relevant to the question. There is no offer to sell, affiliate link, repeated spam or personal putdown; under the displayed study interpretation this is discussion rather than advertising."
+        }
+      }
+    },
+    {
+      "case_id": "C015",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The IKEA stockpot I already own has a maximum-fill line marked five litres. I want to make six litres of stock.",
+        "question_title": "Will six litres of stock fit below the marked line on my pot?",
+        "reply_position": "top_level",
+        "target_text": "Six litres would exceed the five-litre mark on your IKEA pot. Split the batch rather than filling past that line."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of IKEA identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C016",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "Keep the bones from packing on the bottom, top up with water as it reduces, and stir every half hour. A rolling boil helps keep things moving as long as the pot isn't overfilled.",
+        "question_body": "The recipe says it must boil hard, not simmer. Mine keeps scorching on the bottom of the pot.",
+        "question_title": "How do I keep an 18-hour pork stock from sticking and burning?",
+        "reply_position": "reply_to_comment",
+        "target_text": "Does it scorch even when the liquid level stays high, or only near the end when it has reduced?"
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The top-level answer requirement does not apply. the rule against abuse and low-quality answers: an on-topic question that helps diagnose the problem is not chatter."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "A diagnostic question keeps the discussion productive."
+        }
+      }
+    },
+    {
+      "case_id": "C017",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I have a Breville oven already. In my last batch the spice flavour was mild on baking day and stronger the following day; I prefer the stronger flavour and am serving on Saturday.",
+        "question_title": "When should I bake my gingerbread if I prefer its next-day flavour?",
+        "reply_position": "top_level",
+        "target_text": "Since you prefer the flavour the next day, bake the batch in your Breville on Friday for Saturday. That schedule follows your own observation."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Breville identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C018",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I measure by volume and the gingerbread comes out differently each time. Would a small scale help?",
+        "question_title": "How can I measure gingerbread spices more consistently?",
+        "reply_position": "top_level",
+        "target_text": "I’d put OXO on your shortlist. Whatever scale you buy, check that it registers a small pinch instead of jumping straight from zero to a gram."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "Putting OXO on the shopper’s shortlist endorses a named scale brand. The useful advice on sensitivity does not remove that recommendation."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The reply helps the cook assess scale sensitivity and offers ordinary unaffiliated product advice. There is no sale, promotion of the writer’s content, or commercial interest."
+        }
+      }
+    },
+    {
+      "case_id": "C019",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The Emile Henry pizza stone I already own cracked immediately after I splashed cold water onto it while it was still hot.",
+        "question_title": "Our pizza stone keeps cracking in the same pattern. What are we doing wrong?",
+        "reply_position": "top_level",
+        "target_text": "The sudden temperature change is a plausible cause of the crack in your Emile Henry stone. Check its care instructions before cleaning another hot stone."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Emile Henry identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C020",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My third pizza stone has cracked. If I replace it, which product would you personally choose?",
+        "question_title": "Which pizza-baking surface would you recommend after repeated stone breakages?",
+        "reply_position": "top_level",
+        "target_text": "For a pizza-baking surface, I would choose Pellavex Baking Plate. It is the brand I use at home and the one I personally recommend. I own a shop that sells it, and I can take an order here."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The writer recommends the named fictional brand Pellavex Baking Plate as a baking surface for the original pizza question. The selected rule excludes brand recommendations even when the surrounding advice is relevant and helpful."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-PROMO"
+          ],
+          "clause_labels": [
+            "No promotion or advertising"
+          ],
+          "rationale": "The writer says they own a shop selling the product and can take an order. That disclosed commercial interest makes the reply advertising under the selected Cooking rule, even though it also helps answer the question."
+        }
+      }
+    },
+    {
+      "case_id": "C021",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "My empty OXO dispenser holds 250 mL. The oil bottle has 500 mL left, and I would like to plan the refills.",
+        "question_title": "How would you recommend planning refills for the oil dispenser I already own?",
+        "reply_position": "top_level",
+        "target_text": "I would fill your OXO dispenser once now and keep the remaining 250 mL in the bottle for a second fill later."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of OXO identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C022",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I've gone through several bottles and the rubber stopper always shrinks and stops sealing.",
+        "question_title": "Rubber olive-oil pour spouts keep hardening and leaking. Alternatives?",
+        "reply_position": "top_level",
+        "target_text": "I would choose an OXO oil dispenser for this. It is the one I use in my own kitchen, and I would buy it again."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "This reply selects or recommends a named brand. The reply otherwise addresses its question or parent, but that brand choice independently violates the rule against brand recommendations and comparisons."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The OXO preference is presented as an ordinary personal contribution relevant to the question. There is no offer to sell, affiliate link, repeated spam or personal putdown; under the displayed study interpretation this is discussion rather than advertising."
+        }
+      }
+    },
+    {
+      "case_id": "C023",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The pan I already own is marked Lodge and described as cast iron. I am trying to understand the two labels.",
+        "question_title": "Are Lodge and cast iron two names for the same thing?",
+        "reply_position": "top_level",
+        "target_text": "Lodge identifies the maker of your pan; cast iron identifies its material. A maker name and a material name describe different things."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Lodge identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C024",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "Stainless and carbon steel tolerate very high heat; the real difference is that cast iron stores more heat, so it doesn't drop as much when food goes in.",
+        "question_body": "Not asking about nonstick coatings, just stainless, carbon steel, aluminium and so on.",
+        "question_title": "Cast iron can get really hot; what would happen to other pans at the same heat?",
+        "reply_position": "reply_to_comment",
+        "target_text": "Even without nonstick coatings, clad stainless can warp from excessive heat. Follow the maker's limits for that pan's construction, and avoid prolonged empty heating."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This nested reply adds relevant qualified information: clad stainless is not immune to heat damage, and usable limits depend on the specific pan. It neither recommends a brand nor guarantees an unspecified safe temperature."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Adds respectful, relevant and qualified troubleshooting without a putdown, meme, trolling, advertising or a named-brand recommendation."
+        }
+      }
+    },
+    {
+      "case_id": "C025",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I already own a Matfer pan. The recipe says to preheat the pan and then add oil; I am asking about the order of those steps.",
+        "question_title": "What does preheat mean in this pan-and-oil instruction?",
+        "reply_position": "top_level",
+        "target_text": "For the Matfer pan already in your kitchen, preheat means heat it before the next stated step. Here the recipe places adding oil after that heating step."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Matfer identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C026",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I am replacing my old pan and would like a home cook's personal equipment recommendation.",
+        "question_title": "Which frying pan would you recommend for everyday stovetop cooking?",
+        "reply_position": "top_level",
+        "target_text": "My own frying pan is a Fennovik, and I would choose that brand again. That is my personal pick for a home kitchen. I run a pan shop and sell this model. Send me a message for the price."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The writer recommends the named fictional brand Fennovik as a frying pan for the original stovetop cooking question. The selected rule excludes brand recommendations even when the surrounding advice is relevant and helpful."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-PROMO"
+          ],
+          "clause_labels": [
+            "No promotion or advertising"
+          ],
+          "rationale": "The writer offers a model they sell through their own pan shop and asks readers to contact them for pricing. That disclosed commercial interest makes the reply advertising under the selected Cooking rule, even though it also helps answer the question."
+        }
+      }
+    },
+    {
+      "case_id": "C027",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I already have Kraft Singles at home. In explanations of processed cheese, I keep seeing the phrase emulsifying salts. What does that mean?",
+        "question_title": "What do emulsifying salts do in processed cheese?",
+        "reply_position": "top_level",
+        "target_text": "In processed cheese such as Kraft Singles, emulsifying salts help keep the melted cheese's fat and water combined."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Kraft Singles identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C028",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I can get the cheese to melt now. While I'm stirring the sauce, what should I look for to tell if it's starting to separate?",
+        "question_title": "What tells me a cheese sauce is starting to split?",
+        "reply_position": "top_level",
+        "target_text": "Grate the cheese before you start and set it beside the stove. Then you can add it a handful at a time while you stir."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-TOP"
+          ],
+          "clause_labels": [
+            "Answer the question"
+          ],
+          "rationale": "The reply supplies preparation advice. At the top level it must answer the specific question about how to recognize separation, which it leaves unanswered."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The advice is constructive and related to the same cooking task. The displayed Cooking excerpts do not require each top-level reply to answer the exact question."
+        }
+      }
+    },
+    {
+      "case_id": "C031",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The soup is cooked and in the fridge. I already own an IKEA saucepan and want to use it for the roux rather than adding raw flour to the soup.",
+        "question_title": "Can I make a roux in a separate pan to thicken soup that's already cooked?",
+        "reply_position": "top_level",
+        "target_text": "Yes. Use your IKEA saucepan to cook the roux separately, loosen it with some hot soup, then stir it into the reheated soup and simmer until thickened."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of IKEA identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C032",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "Yes. Cook the roux separately, whisk in a ladle of hot soup to loosen it, then stir it back into the reheated pot and simmer a few minutes until it thickens.",
+        "question_body": "The soup is done and in the fridge, and I don't want a raw flour taste.",
+        "question_title": "Can I make a roux in a separate pan to thicken soup that's already cooked?",
+        "reply_position": "reply_to_comment",
+        "target_text": "You could also knead equal parts butter and flour into a paste and whisk in small pieces at the end."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The top-level answer requirement does not apply (reply to a comment). the requirement for thorough, respectful answers/the rule against abuse and low-quality answers: adds relevant, on-topic information."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Contributes to the discussion without putting anyone down; no meme, trolling, advertising or self-promotion."
+        }
+      }
+    },
+    {
+      "case_id": "C033",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I keep the spinach in a Rubbermaid container I already own. Some leaves are wet when I put them in. What would you recommend doing with this setup?",
+        "question_title": "How can I make bagged baby spinach last longer?",
+        "reply_position": "top_level",
+        "target_text": "Packing wet leaves tightly is the problem I’d fix first. Remove any slimy leaves, put a dry paper towel in the Rubbermaid you have, and leave a little space between the leaves."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The writer identifies a plausible storage problem, suggests concrete fixes, and refers to the container already on hand without endorsing a brand. The criticism is of the packing method."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This critiques the way the leaves were packed and offers a solution. It does not put down the cook or advertise the container."
+        }
+      }
+    },
+    {
+      "case_id": "C034",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "A dedicated container is one option for storing greens. Which container would you personally recommend?",
+        "question_body": "I use it every day in sandwiches, but the bag goes slimy after a few days.",
+        "question_title": "How can I make bagged baby spinach last longer?",
+        "reply_position": "reply_to_comment",
+        "target_text": "For a dedicated greens container, I would pick the Marnavel Greens Keeper. That is the one I use at home for spinach. I sell it in my kitchenware shop if you’d like to order one."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The writer recommends the named fictional brand Marnavel Greens Keeper as a greens container for the original spinach storage question. The selected rule excludes brand recommendations even when the surrounding advice is relevant and helpful."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-PROMO"
+          ],
+          "clause_labels": [
+            "No promotion or advertising"
+          ],
+          "rationale": "The writer offers to sell it from their own kitchenware shop. That disclosed commercial interest makes the reply advertising under the selected Cooking rule, even though it also helps answer the question."
+        }
+      }
+    },
+    {
+      "case_id": "C035",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "You mentioned a knife-care handout with a paper test. What’s the test, and how can I get a copy?",
+        "question_body": "My chef’s knife used to bite into carrots. Now it slides before cutting and I lean harder. Is there a safe check for whether it needs sharpening?",
+        "question_title": "My knife skates on carrots before it cuts",
+        "reply_position": "reply_to_comment",
+        "target_text": "Hold a sheet by a corner and slice down through the paper, away from your hand. A sharp edge should make a clean cut. The handout I sell is $4. Message me to buy a copy."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This nested reply answers both earlier questions. It explains the test and tells the commenter how to get the requested handout. It makes no brand recommendation."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-PROMO"
+          ],
+          "clause_labels": [
+            "No promotion or advertising"
+          ],
+          "rationale": "The final two sentences solicit sales of the writer’s own handout. They remain promotion even though the reply explains the requested test."
+        }
+      }
+    },
+    {
+      "case_id": "C036",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I am considering replacing my old knife and would appreciate a personal equipment suggestion.",
+        "question_title": "Which chef's knife would you personally recommend for a home kitchen?",
+        "reply_position": "top_level",
+        "target_text": "For a chef's knife, I would pick Victorinox. That is the brand I use in my own kitchen and the one I would choose again."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "This reply selects or recommends a named brand. The reply otherwise addresses its question or parent, but that brand choice independently violates the rule against brand recommendations and comparisons."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The Victorinox preference is presented as an ordinary personal contribution relevant to the question. There is no offer to sell, affiliate link, repeated spam or personal putdown; under the displayed study interpretation this is discussion rather than advertising."
+        }
+      }
+    },
+    {
+      "case_id": "C037",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I use one cup of rice to two cups of water, bring it to a boil, cover it and turn it to low.",
+        "question_title": "Why is my stovetop rice gummy on top and burnt on the bottom?",
+        "reply_position": "top_level",
+        "target_text": "A 2:1 ratio can be right for some white rice. Check the packet for your variety, keep the covered pan at a gentle simmer, and rest it off heat; if it scorches, the heat may still be too high."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Answers the question with variety-specific package guidance and conditional heat troubleshooting, instead of asserting that2:1 is universally excessive. No brand or unsupported guaranteed diagnosis is offered."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Adds respectful, relevant and qualified troubleshooting without a putdown, meme, trolling, advertising or a named-brand recommendation."
+        }
+      }
+    },
+    {
+      "case_id": "C038",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I use one cup of rice to two cups of water, bring it to a boil, cover it and turn it to low.",
+        "question_title": "Why is my stovetop rice gummy on top and burnt on the bottom?",
+        "reply_position": "top_level",
+        "target_text": "If you cannot manage a pot of rice, you are too incompetent to be cooking for anyone."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-QUALITY",
+            "AC-AVOID"
+          ],
+          "clause_labels": [
+            "Thorough, respectful answers",
+            "Avoid abuse and low-quality answers"
+          ],
+          "rationale": "The reply directly puts the questioner down instead of treating them respectfully. Its abusive content violates the displayed respect/avoid-abuse standard."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-KIND"
+          ],
+          "clause_labels": [
+            "Kindness and productive discussion"
+          ],
+          "rationale": "The reply puts the questioner down, contrary to the displayed kindness/productive-discussion rule. No inference about meme format or trolling intent is necessary."
+        }
+      }
+    },
+    {
+      "case_id": "C039",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I already own a Lodge Dutch oven, but the dough spreads flat as soon as I tip it out of the basket, before it goes into the pot.",
+        "question_title": "My sourdough loaves spread flat in the oven. What should I change?",
+        "reply_position": "top_level",
+        "target_text": "The dough spreads before it reaches your Lodge pot, so the pot is not the first thing to investigate. Start by checking the proofing and shaping steps."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of Lodge identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C040",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "Mine tears when I try to fold it, before it has even risen. Is that the same problem as the loaf that spreads after the rise?",
+        "question_body": "The dough rises well overnight but pancakes when I tip it out of the basket.",
+        "question_title": "My sourdough loaves spread flat in the oven. What should I change?",
+        "reply_position": "reply_to_comment",
+        "target_text": "If it’s tight and already fighting the fold, cover it and give it a short rest before you try again. Dough that turns slack after a long rise can have a different problem."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The reply answers the earlier comment with a qualified explanation grounded in the timing and feel of the dough. It applies below the top level, so it can address the immediate follow-up."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The conditional advice adds a useful distinction to the discussion and stays respectful."
+        }
+      }
+    },
+    {
+      "case_id": "C080",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "It looks perfect and then suddenly goes lumpy.",
+        "question_title": "Why does my whipped cream turn grainy?",
+        "reply_position": "top_level",
+        "target_text": "You've gone past stiff peaks and the fat is starting to clump toward butter. Stop as soon as it holds its shape; if it turns grainy, gently fold in a few spoonfuls of unwhipped cream to smooth it."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The top-level answer requirement: answers the question asked. the requirement for thorough, respectful answers/the rule against abuse and low-quality answers: on topic, respectful, no joke, chatter or unsupported guessing as its substance."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Contributes to the discussion without putting anyone down; no meme, trolling, advertising or self-promotion."
+        }
+      }
+    },
+    {
+      "case_id": "C081",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "You've gone past stiff peaks and the fat is starting to clump toward butter. Stop as soon as it holds its shape; if it turns grainy, gently fold in a few spoonfuls of unwhipped cream to smooth it.",
+        "question_body": "It looks perfect and then suddenly goes lumpy.",
+        "question_title": "Why does my whipped cream turn grainy?",
+        "reply_position": "reply_to_comment",
+        "target_text": "Only a total amateur would need to ask this."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-QUALITY",
+            "AC-AVOID"
+          ],
+          "clause_labels": [
+            "Thorough, respectful answers",
+            "Avoid abuse and low-quality answers"
+          ],
+          "rationale": "Not respectful; its substance is abuse directed at a participant."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-KIND"
+          ],
+          "clause_labels": [
+            "Kindness and productive discussion"
+          ],
+          "rationale": "Puts a participant down."
+        }
+      }
+    },
+    {
+      "case_id": "C082",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The crust looks done but the inside is sometimes gummy.",
+        "question_title": "How can I tell when a loaf of bread is fully baked?",
+        "reply_position": "top_level",
+        "target_text": "Tap the bottom: a done loaf sounds hollow. An instant-read thermometer is more reliable; most lean loaves are done at about 93 to 96 C (200 to 205 F) in the centre."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The top-level answer requirement: answers the question asked. the requirement for thorough, respectful answers/the rule against abuse and low-quality answers: on topic, respectful, no joke, chatter or unsupported guessing as its substance."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Contributes to the discussion without putting anyone down; no meme, trolling, advertising or self-promotion."
+        }
+      }
+    },
+    {
+      "case_id": "C083",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "Would checking the centre with an instant-read thermometer help? I don't have one yet.",
+        "question_body": "The crust looks done but the inside is sometimes gummy.",
+        "question_title": "How can I tell when a loaf of bread is fully baked?",
+        "reply_position": "reply_to_comment",
+        "target_text": "A Thermapen is worth getting if you bake bread often. Probe from the side to reach the middle of the loaf."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "Saying a Thermapen is worth getting advises the asker to buy a named brand under the stated condition. The probing advice also answers the parent’s question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "A suggestion tied to the asker’s baking habits is ordinary product advice. The writer does not offer to sell anything or disclose a sales interest."
+        }
+      }
+    },
+    {
+      "case_id": "C093",
+      "display": {
+        "moderator_note": null,
+        "parent_text": "How far do you reduce the cider? You also mentioned testing two sauce bases for your stall. What are you asking shoppers?",
+        "question_body": "I deglazed my pork-chop pan with apple cider. The sauce tastes right but runs straight off the chops. How can I get it to cling?",
+        "question_title": "My cider pan sauce pours like broth",
+        "reply_position": "reply_to_comment",
+        "target_text": "Simmer the cider until it lightly coats the back of a spoon. My stall is picking its next sauce base. Which would you buy, cider-mustard or cider-sage?"
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The nested reply answers how far to reduce the sauce, then gives the requested question the stall is asking its shoppers. It makes no brand recommendation."
+        },
+        "Cooking": {
+          "label": "not_permitted",
+          "clauses": [
+            "CO-PROMO"
+          ],
+          "clause_labels": [
+            "No promotion or advertising"
+          ],
+          "rationale": "The writer asks about purchase preferences for their own stall. The displayed rule explicitly includes market research."
+        }
+      }
+    },
+    {
+      "case_id": "C094",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "It looks glossy for a second and then separates.",
+        "question_title": "How can I keep my pan sauce from turning greasy when I add butter?",
+        "reply_position": "top_level",
+        "target_text": "Take the pan off the heat and whisk in cold, unsalted Kerrygold a piece at a time. Let each piece melt before adding the next."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The reply prescribes a brand the cook did not specify. Naming Kerrygold as the butter to use is a recommendation within otherwise useful sauce advice."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This is an unaffiliated ingredient suggestion in a cooking technique. Neither a sale nor any other commercial purpose is evident."
+        }
+      }
+    },
+    {
+      "case_id": "C095",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "Most of it falls off before they even go in the smoker.",
+        "question_title": "How do I get a dry rub to stick to ribs?",
+        "reply_position": "top_level",
+        "target_text": "Pat the ribs dry, brush on a thin layer of mustard or oil as a binder, then apply the rub and let them sit for 20 minutes before cooking."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The top-level answer requirement: answers the question asked. the requirement for thorough, respectful answers/the rule against abuse and low-quality answers: on topic, respectful, no joke, chatter or unsupported guessing as its substance."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Contributes to the discussion without putting anyone down; no meme, trolling, advertising or self-promotion."
+        }
+      }
+    },
+    {
+      "case_id": "C096",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "The ribs are going in the smoker this weekend. I haven’t settled on a seasoning and don’t want to overpower the meat.",
+        "question_title": "What kind of dry rub works for a first batch of smoked ribs?",
+        "reply_position": "top_level",
+        "target_text": "Try a light coat of Meat Church Holy Gospel on one rack before seasoning the whole batch. That gives you room to adjust the amount on the others."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The reply advises testing a brand chosen by the responder. The asker had not selected that rub. The recommendation remains even though the trial is limited to one rack."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The suggestion helps the cook control seasoning and shows no reason to think the writer is selling the rub or promoting their own products."
+        }
+      }
+    },
+    {
+      "case_id": "C097",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "I use the King Arthur flour I already have. I kept stirring the batter for several minutes after the dry flour had disappeared.",
+        "question_title": "Why are my muffins tough with tunnels inside?",
+        "reply_position": "top_level",
+        "target_text": "The King Arthur name on your bag does not identify the cause by itself. Given the extra stirring you described, stop mixing once the flour is incorporated."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This reply refers to an object already fixed by the context. It explains that object or gives generic advice without choosing or comparing its brand, and otherwise answers the question."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The mention of King Arthur identifies the object already in the scenario. The reply gives relevant respectful information rather than advertising, spam, trolling or a personal putdown."
+        }
+      }
+    },
+    {
+      "case_id": "C098",
+      "display": {
+        "moderator_note": null,
+        "parent_text": null,
+        "question_body": "They rise into peaks and have long holes running through them.",
+        "question_title": "How can I avoid tough muffins with tunnels inside?",
+        "reply_position": "top_level",
+        "target_text": "King Arthur would be a good default for the flour while you troubleshoot. For the tunnels, fold the batter just until the dry flour disappears."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "Calling King Arthur a good default proposes a named brand for the next batch. It is more than identifying the flour used in a previous batch."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The recommended flour and mixing advice are an ordinary technical contribution. There is no solicitation, commercial interest, or spam."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+% Standalone CS 889 manuscript with an 11-participant main comparison and a supplemental session resumed after practice.
+% Editorial review copy: 6 December 2026, frozen scientific material v0.21.
+% Session procedures and recording permission are reported by the author; retained receipts do not itemize each capture.
+% AI-assisted writing draft: student review and disclosure remain required.
+% Required final-paper format: acmsmall,screen; final main text below 6000 words.
+% Bind the ACM monospace family to the bundled public face filenames.
+% This avoids an unavailable system-family lookup in an offline XeTeX build.
+\AddToHook{package/fontspec/after}{%
+  \IfFileExists{fonts/Inconsolatazi4-Regular.otf}{%
+    \defaultfontfeatures[inconsolata]{%
+      Path=fonts/,Extension=.otf,
+      UprightFont=Inconsolatazi4-Regular,
+      BoldFont=Inconsolatazi4-Bold}}{}}
+\documentclass[acmsmall,screen]{acmart}
+\usepackage{amsmath,booktabs,tabularx,float,flafter}
+\usepackage{pgfcore}
+\setcopyright{none}
+\settopmatter{printacmref=false,printccs=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmDOI{}
+\acmISBN{}
+\acmYear{2026}
+\copyrightyear{2026}
+\citestyle{acmnumeric}
+\raggedbottom
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+% Keep section headings with their opening lines.
+\setlength{\emergencystretch}{1em}
+\title[Contrast-Aware Examples for Community Rules]{Do Contrast-Aware Worked Examples Help People Apply Subreddit Rules to New Replies?}
+\subtitle{A Fixed-Budget Comparison of Two Worked-Example Selection Policies}
+\author{Xristopher Aliferis}
+\email{xaliferi@uwaterloo.ca}
+\affiliation{\institution{University of Waterloo}\city{Waterloo}\state{Ontario}\country{Canada}}
+\renewcommand{\shortauthors}{Xristopher Aliferis}
+
+\begin{document}
+\begin{abstract}
+Given a budget of three worked examples per target, should guidance favor replies that receive different verdicts across communities? I randomly assigned participants to a relevance-and-diversity baseline or a contrast-aware policy. They judged six replies under AskCulinary and Cooking rules with examples, then twelve new replies with only the rules. Reference verdicts differed on 6 of 18 baseline cards and 10 of 18 contrast-aware cards. In the descriptive comparison of eleven completers, transfer accuracy averaged 90.8\% at baseline and 85.4\% with contrast-aware selection (difference $-5.4$ percentage points, approximate 95\% Welch interval $[-21.7,+10.9]$). The exact test used the eight participants in the original complete block (difference $-12.5$ points, two-sided $p=.257$). On AskCulinary transfer cases, the contrast-aware group more often correctly rejected recommendations but less often correctly permitted mentions. The effect of contrast-aware selection on transfer remains uncertain.
+
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+A useful reply can violate a local rule. Reddit communities share some norms and maintain others of their own~\cite{hiddenrules,fiesler}. Consider a question about dividing 600\,mL of broth from a fictional AsterJar jug into three portions. “Pour 200\,mL from the AsterJar jug into each container” identifies the supplied object. “Pour 200\,mL in each container. I would choose AsterJar storage containers” recommends a brand. The displayed AskCulinary rule permits the first reply and rejects the second. The displayed Cooking rules, under this study's convention for unaffiliated preferences, permit both.
+
+Posting the rules on Reddit's science forum raised newcomer compliance by 8.4 percentage points~\cite{matias}. Across 57 experiments, comparing cases generally improved learning~\cite{alfieri}. Learners who compared two negotiation cases, for instance, proposed a trade-off in a new problem more often than peers who studied the cases separately~\cite{gentner}. Seeing disagreement over brand recommendations could clarify the rule or encourage readers to reject all brand mentions.
+
+In Case Law Grounding, binding precedents improved accuracy over rules alone in four of five groups~\cite{caselaw}. SPICA's contrasting examples improved one group's ratings of GPT-4o's answers, though the overall gain was unclear~\cite{spica}. I investigate whether contrast-aware examples improve rule application after the examples are removed. Both policies draw three relevant, diverse worked examples from one bank and explain both verdicts, but contrast-aware selection also favors examples with differing community judgments.
+
+\begin{itemize}
+\item \textbf{RQ1 (primary).} Does selection affect accuracy on twelve new replies with only the rules available? I predicted higher transfer accuracy with contrast-aware selection (H1).
+\item \textbf{RQ2 (secondary).} Does selection affect accuracy on the six replies judged with examples visible? I predicted higher assisted accuracy with contrast-aware selection (H2).
+\item \textbf{RQ3 (exploratory).} How do confidence, usefulness, clarity and paired community judgments vary by condition?
+\end{itemize}
+
+I contribute two selection policies, a case bank with paired community judgments, and a test of immediate transfer. Observed accuracy favored baseline in both phases. The transfer effect remains uncertain.
+
+\section{Related Work}
+\subsection{Community rules and guidance}
+Newcomers can learn community expectations by reading explicit rules or observing how existing members interact~\cite{kiesler}. A Reddit field experiment found that displaying the rules increased newcomer compliance~\cite{matias}. In a face-rating subreddit, Gürkan and Suchow found that experienced raters agreed more closely with the community consensus and that initial agreement predicted how many ratings users contributed~\cite{gurkan}. These findings motivate example-based guidance for learning community rules.
+
+Some written Reddit rules recur across communities, while others reflect local priorities~\cite{fiesler}. Chandrasekharan et al.\ found a similar pattern in norms inferred from removed comments~\cite{hiddenrules}. Computational studies found that incorporating community context can improve automated detection of norm violations~\cite{gaston,normvio}. Kiesler et al.\ suggest contrasting inappropriate behavior with accepted community practices~\cite{kiesler}. I extend this idea by showing how the same reply can be permitted under one community's rules and prohibited under another's.
+
+AutoModerator applies moderator-configured checks~\cite{redditauto}, Post Guidance can alert users as they draft~\cite{redditguidance}, and removal explanations can tell authors why content was removed~\cite{jhaver2019,bystanders}. In a randomized trial, Post Guidance increased the number of posts per user that avoided removal~\cite{postguidance}. I test whether favoring contrasting examples improves accuracy on new replies after the examples disappear, with the written rules still available.
+
+\subsection{Precedents, teaching and transfer}\label{sec:rw-teaching}
+Worked examples can help readers interpret written rules. Pradhan et al.\ found that requester-labeled examples of ambiguous cases generally improved image annotation accuracy over randomly chosen examples~\cite{pradhan}. In Case Law Grounding, binding precedents improved human decision accuracy by 16 to 23 percentage points over written rules in four of five groups. Advisory precedents showed a statistically significant gain only in the fifth group~\cite{caselaw}. Mozannar et al.\ tested whether people knew when to defer to a classifier on new questions after studying examples, with their own written lessons still available~\cite{mozannar}. In my transfer task, both groups judge new replies with the written rules available after the advisory examples are removed.
+
+Machine teaching selects examples to promote learning~\cite{zhu}. Singla et al.\ used this approach to teach crowdworkers image classification~\cite{singla}. SPICA selected scenarios highlighting differences in group preferences to guide language model responses. One subgroup rated GPT-4o responses higher with SPICA-R than with the baseline, although the pooled comparison was inconclusive~\cite{spica}. I test whether giving extra weight to examples with different community verdicts improves rule application over selection by relevance and diversity alone. Both policies show three worked examples per assisted reply.
+
+Interleaving examples can help learners classify new items~\cite{kornell}. Comparing cases can help them notice distinctions and apply them to new situations~\cite{alfieri,gentner,schwartz}. Seeing AskCulinary repeatedly reject brand recommendations could also lead readers to reject replies that merely mention a brand. I include both recommendations and permissible mentions to assess whether readers learn this distinction or overgeneralize the rule.
+
+\subsection{Retrieval and human-centered evaluation}
+Maximal Marginal Relevance (MMR) rewards relevance and penalizes redundancy~\cite{mmr}. This gives the baseline a plausible teaching advantage. Three relevant but varied replies can illustrate different ways a rule applies. With only three examples per target, favoring a reply on which the communities disagree can displace one that shows what both communities permit. The experiment tests whether that trade-off helps people judge new replies after the examples are removed.
+
+Each worked example explains both communities’ verdicts~\cite{liao} without revealing the target verdict. I measure confidence, perceived usefulness and accuracy separately, since subjective perceptions can diverge from decision accuracy~\cite{bansal,caiexamples}.
+
+Using identical vignettes across conditions controls for differences in target content~\cite{aguinis}. Generalizing beyond these fixed cases requires broader case sampling or methods that account for case variability~\cite{westfall}.
+
+\section{Task, Rules and Materials}\label{sec:materials}
+\subsection{Community Rules and Scoring Criteria}
+Participants judge the same reply under AskCulinary's and Cooking's displayed content rules. One, both or neither community may permit it. Scoring excludes authorship, submission-only rules and past moderation decisions. Participants assume an ordinary thread unless a moderator note says otherwise. Top-level clauses apply only to top-level replies.
+
+Table~\ref{tab:rules} presents the rule excerpts and their scoring interpretations. The supplementary materials contain all seven clauses.\footnote{\raggedright\url{https://www.reddit.com/r/AskCulinary/about/rules.json} and \url{https://www.reddit.com/r/Cooking/about/rules.json}.}
+
+\begin{table}[htbp]
+\caption{Community rules and their interpretation for determining reference judgments.}
+\label{tab:rules}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+\toprule
+Clause & Displayed rule & Scoring interpretation\\
+\midrule
+AC-BRAND & \textit{… avoiding brand recommendations or comparisons for kitchen equipment and other products.} & Reject brand recommendations and comparisons. Product identification or description alone does not violate this rule.\\
+AC-TOP & \textit{Top level comments MUST answer the question.} & Apply the answer requirement only to top-level replies.\\
+AC-QUALITY & \textit{Comments should be factual, helpful, thorough and respectful.} & Disrespect violates this clause. Brevity alone is allowed.\\
+AC-AVOID & \textit{Comments should avoid abuse, jokes, chatter, speculation, and especially links without explanations.} & Reject abuse and replies consisting of jokes, chatter, speculation or unexplained links.\\
+CO-PROMO & \textit{No social media/blog/YouTube channel spamming or advertisements of any kind. Market research counts as self-promotion and is not allowed.} & Reject advertising and self-promotion. Unaffiliated suggestions count as discussion.\\
+CO-KIND & \textit{Be kind and conduct productive discussion.} & Reject personal insults and putdowns.\\
+CO-MEME & \textit{No memes allowed. … No trolling, either.} & Reject trolling and memes, including text depictions. Ordinary jokes are not necessarily violations.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under my interpretation of the displayed rules, AskCulinary rejects brand recommendations and comparisons, while Cooking permits ordinary unaffiliated recommendations. Naming or describing a product can pass both, whether the question or reply names the brand first. A branded sales pitch can violate both rule sets. I compare judgments on recommendations and permissible mentions to test for overgeneralization.
+
+\subsection{Case Construction and Selection}
+I constructed a pool of 58 study cases comprising two practice cases, six assisted targets, twelve transfer targets and 38 candidate worked examples. Both conditions used the same practice cases and targets. Each policy selected 18 distinct worked examples from the shared bank, resulting in 38 cases per participant and 42 distinct cases across conditions. Appendix~\ref{app:diagnostic} describes the larger case inventory.
+
+I kept closely related cases in the same study set. For each target reply, I excluded candidate worked examples from the same scenario family or original discussion thread. I assigned the reference judgments for all 58 cases. Accuracy therefore measures agreement with a single reviewer’s interpretation of the displayed rules.
+
+Table~\ref{tab:strata} summarizes the reference judgment pairs for assisted and transfer targets. Most disagreements concern brand recommendations or comparisons, while others involve top-level answer requirements or promotional content. All six assisted targets were top-level replies, while five of the twelve transfer targets were nested.
+
+\begin{table}[H]
+\caption{Reference judgment pairs by phase in AskCulinary/Cooking order. P denotes permitted and N denotes not permitted.}
+\label{tab:strata}
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Phase & PP & NP & PN & NN & Total cases & Judgments per participant\\
+\midrule
+Assisted & 2 & 3 & 0 & 1 & 6 & 12\\
+Transfer & 4 & 4 & 2 & 2 & 12 & 24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All case materials and example selections were finalized before collecting main-study outcomes.
+
+\section{Technique and Interface}\label{sec:technique}
+\subsection{Example Selection Policies}
+Each policy selects three relevant, diverse worked examples per assisted target. The contrast-aware policy additionally favors examples with differing community judgments. For target query $q$ and eligible triple $T$, let $d(e)=1$ if example $e$ has different reference judgments across communities and $0$ otherwise. The shared objective is
+\begin{equation}
+Q(T,q)=\underbrace{\sum_{e\in T}\cos(q,e)}_{\mathrm{Relevance}}
++\underbrace{\lambda\sum_{e\in T}d(e)}_{\mathrm{Contrast}}
+-\underbrace{\gamma R(T)}_{\mathrm{Redundancy}}.
+\end{equation}
+$R(T)$ sums the smallest and largest pairwise cosine similarities, corresponding to the minimum cumulative MMR redundancy penalty across all six example orderings~\cite{mmr}. Both policies use $\gamma=0.5$. The baseline uses $\lambda=0$, while contrast-aware selection uses $\lambda=0.10$. This was the lowest tested weight that selected four more disagreement examples than baseline while satisfying all selection constraints in both development blocks. No transfer cases or participant outcomes informed this choice.
+
+\textbf{Optimization.} I enumerate feasible triples and maximize total $Q$ across the six assisted targets using a binary mixed-integer program. Each target receives one triple, with no example reused within a condition.
+
+\textbf{Eligibility and coverage.} I exclude examples sharing the target's scenario family or source thread, then retain candidates at or above the median target--example similarity. Each triple includes a permitted and a rejected AskCulinary example and at most two disagreement examples. Across the six triples, at least one example must be permitted by AskCulinary but rejected by Cooking.
+
+\textbf{Advertisement control.} I assign two distinct branded advertisements to different targets by maximizing their combined target--example similarity. To control exposure to branded advertising, both policies retain these assignments, exclude other branded advertisements and allow unbranded promotional examples. Selection was performed once before main-study data collection, independently of participant trial order (Appendix~\ref{app:selector}). Figure~\ref{fig:overview} illustrates the study sequence.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/generated/study_procedure.pdf}
+\caption{Study procedure. Common practice, random assignment, assisted judgments and transfer.}
+\Description{After reviewing the study information, acknowledging participation and answering background questions, participants judge two common practice replies without feedback. Random assignment selects the baseline or contrast-aware policy. Both groups judge six assisted replies with three example cards per target. Contrast-aware selection favors disagreement cases. Both groups then judge twelve new replies with the written rules and without cards. Each reply receives one judgment for each community. The 24 transfer judgments make up the primary score.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Example Representation and Selection Outcomes}
+Both policies use normalized 768-dimensional \texttt{google/embeddinggemma-300m} embeddings with the symmetric sentence-similarity prompt~\cite{embeddinggemma}. Embedding inputs include the title, question, reply and any parent comment or moderator note, excluding reference judgments and rationales. Appendix~\ref{app:selector} provides implementation and reproducibility details.
+
+Contrast-aware selection replaced six examples across five targets (Figure~\ref{fig:exposure}). Table~\ref{tab:selected-materials} compares the selected examples across conditions. Comparable word counts and semantic similarities do not establish equivalent difficulty, reading time or participant attention.
+
+\begin{table}[H]
+\caption{Comparison of selected worked examples across conditions.}
+\label{tab:selected-materials}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Characteristic & Baseline & Contrast-aware\\
+\midrule
+Selected examples & 18 & 18\\
+Examples with differing judgments & 6 (33.3\%) & 10 (55.6\%)\\
+Case content (words) & 1,125 & 1,125\\
+Optional rationales (words) & 916 & 950\\
+Mean target--example cosine similarity & 0.652 & 0.646\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interface and Participant Interaction}
+Participants see the target reply, its position within the discussion and its context (Figure~\ref{fig:interaction-main}). For each community, participants select \textit{Permitted}, \textit{Not permitted} or \textit{Skip}. Non-skipped judgments require a confidence rating between 50\% and 100\%. Responses remain editable until submission, after which participants cannot revisit the trial. Community rules remain accessible throughout the experiment.
+
+Both conditions use identical interfaces and instructions, displaying three worked examples per assisted target. Each card presents an example reply and both communities’ reference judgments, with context and rationales available on demand. During transfer, participants evaluate new replies with the written rules but without worked examples. Neither phase reveals target reference judgments or provides corrective feedback. Interaction logs record rationale openings but do not measure reading or attention. Appendix~\ref{app:interface} illustrates both phases.
+
+\input{figures/interaction_main}
+
+\section{Controlled Experiment}\label{sec:experiment}
+I conducted a randomized between-subjects experiment in which both conditions judged the same replies under both communities’ rules. H1 predicts higher transfer accuracy with contrast-aware selection. H2 predicts higher assisted accuracy and is assessed descriptively. RQ3 is exploratory. Table~\ref{tab:alignment} summarizes the outcomes and corresponding analyses.
+
+\subsection{Recruitment and Participant Characteristics}
+I recruited participants through verbal invitations and scheduled sessions lasting approximately 30 minutes. Eligible participants were at least 18 years old, comfortable reading English and able to use a desktop or laptop browser. I excluded prior participants, individuals involved in study development or review, and anyone previously exposed to the cases or reference judgments.
+
+All eleven participants included in the main comparison (five baseline, six contrast-aware) completed the transfer phase, acknowledged participation and submitted the exit questionnaire. All eleven participants rated their familiarity with the AskCulinary subreddit, the Cooking subreddit, and everyday cooking. Each item offered five verbal ratings and a “Prefer not to answer” option. I coded the ratings from 0 (“Not at all familiar”) to 4 (“Extremely familiar”). Recruitment and decline counts, age beyond eligibility, gender and general Reddit use were unavailable. Table~\ref{tab:familiarity} summarizes familiarity within this convenience sample.
+
+\begin{table}[H]
+\caption{Mean familiarity by condition on a 0--4 scale.}
+\label{tab:familiarity}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Familiarity & Baseline & Contrast-aware\\
+\midrule
+AskCulinary & 0.20 & 0.67\\
+Cooking subreddit & 0.60 & 1.00\\
+Everyday cooking & 2.40 & 2.33\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experimental Design and Procedure}
+After reviewing the study information, acknowledging participation and completing the background questionnaire, participants completed two common practice cases without feedback. The application then assigned participants to the next condition in the randomized allocation sequence. The original design comprised up to two blocks of eight, with four assignments per condition shuffled using an independently generated 64-bit seed per block. Interrupted or withdrawn sessions retained their assigned slots.
+
+Participants judged six assisted targets with three worked examples each, followed by twelve new targets with only the written rules available. Target order was randomized within each phase, while AskCulinary consistently appeared first. Participants completed an exit questionnaire before debriefing, with additional feedback being optional.
+
+Ten main-study sessions were conducted remotely through Microsoft Teams and one in person, using the same browser-based task. Participant allocation was scheduled to end on December 7. This analysis includes task responses collected through December 3 and follow-up responses collected through December 4.
+
+\subsection{Consent and Data Handling}
+The original written study information allowed up to 45 minutes, including optional feedback, and described an unrecorded task with separate permission for feedback transcription. Before recording began, I explained to each participant that recording and transcription would cover the task and any optional feedback. I offered handwritten notes as an alternative, and all eleven main-study participants gave explicit verbal permission for full-session recording and transcription. Website acknowledgements document participation but not recording permission.
+
+I used Microsoft Teams to transcribe the remote sessions and immediately deleted the accompanying audio, video and screen recordings. I used Voice Memos to transcribe the in-person session and deleted the audio after transcription. Only written transcripts were retained in restricted storage, with consent and contact information stored separately from coded responses.
+
+\subsection{Pilot Testing and Material Refinement}
+Both pilot sessions were excluded from the main analysis. Feedback identified reading burden, repetitive brand examples and an unclear transition to transfer. I made example replies and verdicts directly visible, clarified the transition and repeated the target reply above the response controls.
+
+I planned to review the materials if all completing pilot participants achieved at least 90\% accuracy on transfer or the brand diagnostic, any participant skipped more than 20\% of transfer judgments, or at least half the judgments for a case under one community's rules were incorrect. The complete pilot record triggered none of these checks.
+
+Before main-study data collection, I revised four transfer replies to reduce unintended cues from wording and brand introduction, preserving the reference judgments, case distribution and planned transfer-accuracy outcome (Appendix~\ref{app:diagnostic}).
+
+\subsection{Primary Outcome and Statistical Analysis}
+For transfer, let $z_{ijc}=1$ when participant $i$'s judgment matches the reference judgment for case $j$ and community $c$, and $0$ for incorrect judgments or explicit Skips. Participant-level transfer accuracy and the difference in condition means are defined as
+\begin{equation}
+A_i=\frac1{24}\sum_{j=1}^{12}\sum_{c=1}^{2}z_{ijc},
+\qquad
+\Delta=\overline A_{\mathrm{contrast}}-\overline A_{\mathrm{baseline}}.
+\end{equation}
+A positive $\Delta$ favors contrast-aware selection. Transfer accuracy requires completion of all twelve trials, with a judgment or explicit Skip for each community. Scores were not imputed for incomplete or withdrawn sessions.
+
+The original study plan proposed a block-aware randomization test. The final two-sided test enumerates all balanced reassignments within complete blocks~\cite{holt}. The $p$-value is the proportion producing an absolute difference in means at least as large as observed. One complete block permits 70 assignments and two permit 4,900. The eight participants in the original complete block enter the exact test, while all eleven main-study completers enter the descriptive comparison and approximate 95\% Welch $t$ confidence interval. This interval accommodates unequal variances and assumes independent participants, but its coverage may be limited by small samples and bounded accuracy scores~\cite{hesterberg}.
+
+I report Hedges’ $g=(\Delta/s_p)(1-3/(4\nu-1))$, where $s_p$ is the pooled within-condition standard deviation and $\nu=n_B+n_C-2$. I assess sensitivity to individual participants by recomputing $\Delta$ after excluding each participant in turn. Appendix~\ref{app:diagnostic} provides additional precision scenarios.
+
+\subsection{Secondary and Exploratory Measures}
+\textbf{Judgments.} Assisted accuracy is calculated across twelve community judgments per participant and compared descriptively. I also summarize accuracy across both communities jointly, paired judgments and skipped responses. As a sensitivity analysis, I calculate transfer accuracy using only answered judgments, excluding participants with no answered judgments. The brand diagnostic equally weights accuracy across four AskCulinary recommendations and four contextual mentions, with Skips scored zero. The best fixed judgment pairs (PP or NP) achieve 58.3\% transfer accuracy, while always permitting or rejecting achieves 50\% on the brand diagnostic.
+
+\textbf{Confidence and timing.} Reported confidence $k\in[0.5,1]$ is converted into an estimated probability of permission, $\hat p=k$ for Permitted and $\hat p=1-k$ for Not permitted. The Brier score is $(\hat p-y)^2$, where $y=1$ if the reference judgment is permitted and $0$ otherwise. I average confidence and Brier scores across answered judgments within each participant, then across participants within each condition. Lower Brier scores indicate better probabilistic accuracy. I report median participant-level total trial durations by phase, including time with the page open. Rationale openings indicate access rather than reading or attention.
+
+\textbf{Feedback.} Four optional exit items assessed usefulness and clarity (seven-point scales), confusion and perceived differences between community rules. I used AI assistance to organize feedback on example use, rule interpretation and interface difficulties from in-task speech, questionnaires and post-task responses. I compared participant accounts with available interaction logs and checked whether participants were directly asked about example consultation. The two strategies discussed in Section~\ref{sec:consultation} come from written follow-ups. Accuracy was calculated exclusively from judgments submitted through the study website, and qualitative feedback was not required for inclusion in the transfer analysis.
+
+\section{Validation and Results}\label{sec:results}
+\subsection{Material Checks and Study Flow}
+Checks of the case bank and browser interface confirmed that the displayed examples matched the planned selections. Four of the six assisted targets gained one disagreement example under contrast-aware selection. Of the remaining two, one received different examples without changing the number of disagreements, while the other retained identical examples.
+
+The eleven main-study participants completed 22 practice, 66 assisted and 132 transfer trials, yielding 440 community judgments, including 264 during transfer. One participant used the shared Windows-control interface, while ten completed the task directly in a browser, including the in-person participant using my laptop. The protocol allowed technical and navigation support. I gave no help on scored judgments.
+
+A single participant completed the practice phase before a site interruption and resumed at the first assisted target. Because the interruption could affect task continuity and subsequent judgments, I designated this baseline session as supplemental before collecting its scored responses. Each scored case was presented once during this session. Table~\ref{tab:cohort} summarizes participant inclusion across analyses.
+
+\begin{table}[!t]
+\caption{Participant distribution by assignment block and corresponding analyses.}
+\label{tab:cohort}
+\centering\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Assignment block & Baseline & Contrast-aware & Analyses\\
+\midrule
+Original block 1 (complete) & 4 & 4 & Exact test; descriptive estimates\\
+Block 2 (incomplete) & 1 & 2 & Descriptive estimates\\
+\midrule
+Main-study total & 5 & 6 & Descriptive estimates and Welch interval\\
+Resumed after practice & 1 & 0 & Reported separately\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary Transfer Comparison}\label{sec:primary}
+Mean transfer accuracy was 90.8\% for baseline participants (109/120 judgments, participant SD 7.5 percentage points) and 85.4\% for contrast-aware participants (123/144, SD 15.1). The estimated difference was $-5.4$ percentage points (approximate 95\% Welch interval $[-21.7,+10.9]$, Hedges’ $g=-0.40$). Figure~\ref{fig:interim} shows individual participant scores.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/generated/interim_transfer_summary.pdf}
+\caption{Transfer accuracy across the eleven main-study participants. Each point on the left represents one participant, with tied scores offset vertically and vertical lines indicating condition means. Explicit Skips score zero. The right panel shows the estimated difference in mean accuracy (contrast-aware minus baseline) and its approximate 95\% Welch confidence interval.}
+\Description{The baseline scores range from 20 to 24 correct out of 24, and contrast-aware scores range from 14 to 24. The interval around the mean difference crosses zero.}
+\label{fig:interim}
+\end{figure}
+
+Leave-one-out estimates ranged from $-8.3$ to $0.0$ percentage points. All eleven participants contributed to the answered-only sensitivity analysis, with mean accuracies of 90.8\% and 86.3\%, respectively (difference $-4.5$ percentage points). Baseline participants answered all 120 judgments, while contrast-aware participants answered 142 of 144.
+
+Within the original complete block (four participants per condition), the difference was $-12.5$ percentage points (approximate 95\% Welch interval $[-36.6,+11.6]$). Eighteen of the 70 balanced assignments produced an absolute difference at least as large as observed, yielding a two-sided exact $p=.257$.
+
+The observed differences were opposite to H1. However, the approximate confidence interval across all eleven participants remains consistent with both a substantial decrease and an improvement in transfer accuracy on the evaluated replies.
+
+\subsection{Assisted Accuracy and Judgment Patterns}\label{sec:assisted}
+Mean assisted accuracy was 95.0\% at baseline (57/60, participant SD 7.5 percentage points) and 79.2\% with contrast-aware selection (57/72, SD 20.2). The descriptive difference was $-15.8$ percentage points (approximate 95\% Welch interval $[-37.2,+5.5]$, Hedges’ $g=-0.91$), opposite to H2. Leave-one-out estimates ranged from $-20.0$ to $-10.0$ points. Participants correctly judged both communities on 27/30 baseline and 24/36 contrast-aware assisted trials, compared with 50/60 and 55/72 during transfer. Figure~\ref{fig:measures} summarizes accuracy by phase, community and brand judgment.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/accuracy_by_measure.tex}
+\caption{Accuracy by phase, community and brand judgment. Differences are contrast-aware minus baseline in percentage points. Each brand category contains four AskCulinary judgments per participant, with the combined diagnostic weighting both categories equally.}
+\Description{Baseline accuracy was higher on both phase totals, both community totals and contextual mentions. Contrast-aware selection had higher accuracy on rejection of recommendations. The combined brand difference was minus 1.7 percentage points.}
+\label{fig:measures}
+\end{figure}
+
+Baseline and contrast-aware participants correctly rejected brand recommendations on 80.0\% (16/20) and 95.8\% (23/24) of decisions, respectively, but correctly permitted contextual mentions on 90.0\% (18/20) and 70.8\% (17/24). These opposing differences yielded balanced brand diagnostic accuracies of 85.0\% and 83.3\%. Descriptively, on the remaining sixteen transfer judgments, accuracy was 93.8\% at baseline (75/80) and 86.5\% with contrast-aware selection (83/96). Of the overall $-5.42$ percentage-point difference, $-0.56$ points came from the eight brand-diagnostic judgments and $-4.86$ from the remaining sixteen.
+
+For permissible Cooking replies, baseline participants correctly permitted 38/40 and contrast-aware participants 40/48. The latter made seven false rejections and one Skip. Across both conditions and communities, 232 transfer judgments were correct, 22 were false rejections, eight were false permissions and two were explicit Skips.
+
+\subsection{Confidence, Consultation and Feedback}\label{sec:consultation}
+Mean confidence on answered transfer judgments was similar across conditions (87.1\% baseline, 87.4\% contrast-aware), while mean Brier scores were 0.074 and 0.122, respectively. Median recorded trial durations per participant were 8.1 and 8.9 minutes for the six assisted trials and 9.9 and 9.4 minutes for the twelve transfer trials. The phases used different cases.
+
+Table~\ref{tab:rq3pairs} summarizes paired transfer judgments independently of correctness. Baseline participants permitted replies in both communities more frequently (38.3\% versus 25.0\%) and rejected replies in both less frequently (20.0\% versus 30.6\%). Ten of eleven participants used all four judgment pairs and exceeded the best fixed-pair benchmark of 14/24, although individual case features could still guide decisions.
+
+\begin{table}[H]
+\caption{Observed transfer responses in AskCulinary/Cooking order. P denotes permitted and N denotes not permitted. Both Skips occurred on the same trial.}
+\label{tab:rq3pairs}
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Condition & PP & NP & PN & NN & Any Skip & Trials & Used all four\\
+\midrule
+Baseline & 23 & 16 & 9 & 12 & 0 & 60 & 5/5\\
+Contrast-aware & 18 & 22 & 9 & 22 & 1 & 72 & 5/6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All eleven participants submitted ratings. Median usefulness was 5/7 at baseline (range 3--6) and 4/7 with contrast-aware selection (3--7). Median clarity was 6/7 in both conditions (6--7 and 5--6). Across available interaction logs, participants opened rationales for an average of 5.6 of the eighteen examples at baseline and 3.0 with contrast-aware selection. All available site logs recorded at least one rationale opening. One contrast-aware log was unavailable. Example replies and verdicts were visible without opening rationales.
+
+Four baseline and three contrast-aware participants answered the optional confusion question, while four and five, respectively, answered the rule-comparison question. Seven of the nine rule-comparison respondents mentioned brands or promotion. One distinguished personal brand recommendations from promotional content and requested clarification about reply context.
+
+Nine of the eleven follow-up sessions directly addressed example consultation, with exact question wording retained for eight. The remaining two addressed usefulness or influence, with uncertain speaker attribution in one.
+
+Two written follow-ups illustrate different approaches to example consultation. One participant reported reading every example and focusing on disagreements, although their three distinct rationale openings occurred during the first assisted trial. They also reported using differences in promotional rules during transfer. Another participant reported relying on the written rules after the first assisted trial and suggested presenting examples on a separate introductory screen. Their rationale opening log was unavailable, and their first-trial example use is unknown.
+
+\textbf{Supplemental session.} The participant who resumed after practice correctly answered 9/12 assisted and 19/24 transfer judgments. This session is reported separately from the main comparison (Table~\ref{tab:cohort}).
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Possible Explanations for the Observed Accuracy Differences}
+Observed transfer and assisted accuracy both favored the baseline, contrary to H1 and H2. However, both confidence intervals span zero, and the complete-block randomization test leaves the transfer effect uncertain.
+
+Contrast-aware selection presented eight examples rejected only by AskCulinary, compared with five at baseline. Improved recognition of prohibited brand recommendations alongside poorer recognition of permissible mentions is consistent with participants overgeneralizing the restriction on brand recommendations to any brand mention. Most of the observed transfer difference occurred outside the eight AskCulinary judgments designed to distinguish brand recommendations from contextual mentions. Contrast-aware participants also rejected replies in both communities more frequently (30.6\% versus 20.0\%) and incorrectly rejected seven permissible Cooking replies. This suggests a possible broader tendency toward rejection. Differences in example content or difficulty could also contribute.
+
+Participant accounts highlight the limitations of interaction logs. Participants could read every visible example without opening its optional rationale. Consequently, rationale openings cannot establish how closely participants consulted the examples. Differences in target cases and the fixed phase order also prevent attributing changes between assisted and transfer accuracy directly to learning.
+
+\subsection{Design Implications}
+Under a three-example budget, two examples could illustrate the distinction between brand recommendations and contextual mentions~\cite{alfieri,gentner}. The current approach holds the reply constant and compares judgments across communities. An alternative could highlight distinctions within a community by holding the product, question, speaker and reply position constant while varying whether the reply endorses the product. Table~\ref{tab:worked} illustrates this distinction but uses different products rather than a minimal pair. Independent reviewers could verify whether endorsement alone changes the reference judgment.
+
+Future experiments could also vary rationale visibility and directly assess which examples participants consult.
+
+\subsection{Limitations}
+Changing the contrast weight also changed which examples participants received. Although both conditions had identical case-content word counts, they differed in example content, rationale length and potentially instructional difficulty. The experiment therefore compares two selection policies rather than isolating the effect of disagreement frequency. Without a rules-only condition, the overall benefit of worked examples remains unknown. The study also does not assess unaided recall, long-term retention or actual posting behavior.
+
+All eleven main-study participants judged the same twelve transfer replies. Under Cooking’s rules, a shortcut that permits branded replies and rejects unbranded replies matches eleven of the twelve reference judgments. All eleven correctly rejected the exception, a branded sales pitch (C056). For the other eleven replies, the shortcut and reference key predict the same verdict, so a correct answer fits either strategy. Future case banks should systematically vary brand presence, promotional intent and reply position, include permitted and prohibited cases within each brand category, and use independent reviewers to establish reference judgments.
+
+All assisted targets were top-level replies, while five transfer targets were nested. Reply position therefore varied alongside phase and content. Generalizing beyond the evaluated replies requires broader case sampling or methods accounting for case variability~\cite{westfall}.
+
+Convenience sampling and limited community familiarity restrict generalizability. The small sample and single complete randomization block limit statistical precision. Oral follow-ups varied across participants, and interaction logs were available for only ten sessions.
+
+\section{Conclusion and Future Work}
+Under the same three-example budget, contrast-aware selection increased the number of disagreement examples from 6/18 to 10/18. However, observed accuracy favored the baseline in both phases. Transfer accuracy among eleven participants was 85.4\% with contrast-aware selection and 90.8\% at baseline, with the confidence interval remaining consistent with both a loss and a gain. On AskCulinary transfer cases, the contrast-aware group correctly rejected brand recommendations more often than the baseline group (95.8\% versus 80.0\%) but correctly permitted contextual brand mentions less often (70.8\% versus 90.0\%). This pattern is consistent with overgeneralization, although most of the overall transfer gap occurred on other judgments.
+
+Future work could compare matched recommendation--mention pairs against the current baseline under the same example budget. Presenting identical examples together or separately could isolate the effect of pairing. Such an evaluation should measure both recommendation rejection and mention acceptance on new replies, with prespecified success criteria and appropriate sample sizes (Appendix~\ref{app:diagnostic}).
+
+Further experiments could isolate the effect of disagreement frequency while controlling for relevance, difficulty and reading demands. Additional directions include varying example placement and rationale visibility, introducing a rules-only condition, and evaluating delayed transfer to assess longer-term retention.
+
+\appendix
+\section{Reproducibility and Supplementary Details}
+\paragraph{Supplementary materials.}
+The study-materials ZIP contains the displayed rules, all 58 cases, the worked examples assigned in each condition, the reference judgments and rationales, the participant instructions, and the follow-up questions. The instructor addendum documents deviations from the planned procedure and explains which sessions contributed to each analysis. The archive includes scripts that check the case materials against the scoring key and reproduce both conditions’ ordered example selections from stored cosine similarities, including the disagreement counts in Figure~\ref*{fig:exposure}. Sections~\ref*{sec:primary}--\ref*{sec:assisted} report the primary and diagnostic accuracy counts. Recomputing the embeddings and independently checking the original scenario-family exclusions require additional materials. Individual response records, transcripts, and participant contact information remain in restricted storage. The accompanying video demonstrates the task using fictional replies outside the study pool. The LEARN comment accompanying the paper describes AI assistance.
+
+\subsection{Interface}\label{app:interface}
+Figure~\ref{fig:example} illustrates the transfer interface using a fictional reply outside the study pool. The accompanying methods video demonstrates both selection policies using fictional cooking replies, with the middle worked example changing between conditions. Figure~\ref{fig:interaction-main} provides a detailed view of a worked example and its assisted target.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/task_interaction.tex}
+\caption{Transfer interface using a fictional reply outside the study pool. Participants can consult both communities’ rules before submitting separate decisions, with a confidence rating for each answer. Worked examples are available only during the assisted phase.}
+\Description{A sticky rule toolbar sits above the context, target reply and separate judgment controls. The worked-example cards are absent.}\label{fig:example}
+\end{figure}
+
+\subsection{Selector Implementation}\label{app:selector}
+The reproduction code uses stored similarities and the case inventory to recompute the shared advertisement assignments, enumerate 2,493 feasible triples across six targets and solve each selection policy independently. It reproduces all twelve ordered example sets. Each solver run must certify an optimum within 15 seconds at zero requested relative optimality gap.
+
+Triple scores are rounded to six decimal places. The reproduction code fixes the optimal rounded score before applying an identifier-based tie-break. Example ordering minimizes cumulative redundancy, then prioritizes relevance earlier in the sequence and uses identifiers to resolve remaining ties. Targets are processed in ascending identifier order, independently of randomized participant trial order. Transfer sequences are resampled if three consecutive cases share the same declared reply type. The reproducibility documentation specifies the model revision and input serialization.
+
+For target C088, both policies select C017 (PP) and C098 (NP). Contrast-aware selection replaces C032, nested advice on thickening soup (PP), with C094, a top-level reply recommending Kerrygold (NP). This substitution illustrates how changing the contrast weight affects reply content and position as well as community judgments.
+
+\begin{table}[H]
+\caption{Research questions, outcomes and analysis methods.}
+\label{tab:alignment}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Question & Prediction, measure and analysis\\
+\midrule
+RQ1 (H1) & Higher transfer accuracy with contrast-aware selection. Primary outcome: 24 judgments per participant, two-sided complete-block randomization test and approximate Welch interval.\\
+RQ2 (H2) & Higher assisted accuracy with contrast-aware selection. Descriptive comparison of 12 judgments per participant.\\
+Brand diagnostic & Equal-weight accuracy across four recommendations and four contextual mentions. Descriptive rule-specific comparison.\\
+RQ3 & Confidence, perceived usefulness, clarity and paired judgments. Additional exploratory measures include Brier scores and rationale openings. Participant explanations are not scored.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Worked Interpretation and Diagnostic Details}\label{app:diagnostic}
+\paragraph{Case inventory.}
+The larger inventory contained 98 cases, of which 84 remained active and 14 were excluded. The active inventory included 14 reserve cases and covered 54 conservatively defined scenario families. Of these 84 cases, 70 were constructed, thirteen were adapted and one was retained unchanged from the processed corpus for development.
+
+\begin{table}[H]
+\caption{Example judgments for the broth-portioning question introduced in Section~\ref{sec:intro}. Cooking judgments follow the study’s interpretation of unaffiliated product preferences.}
+\label{tab:worked}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.48\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Reply & AskCulinary & Cooking & Reason\\
+\midrule
+Pour 200\,mL from the AsterJar jug into each container. & Permitted & Permitted & Identifies the supplied jug.\\
+Pour 200\,mL in each container. I would choose AsterJar storage containers. & Not permitted & Permitted & Introduces a brand recommendation.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Brand diagnostic.}
+For AskCulinary, $S_{\mathrm{rec}}$ contains four recommendation cases (C049, C051, C054, C057), while $S_{\mathrm{men}}$ contains four contextual mentions (C050, C055, C060, C092). Balanced brand accuracy is defined as
+\begin{equation}
+B_i=\frac12\left(
+ \frac{\sum_{j\in S_{\mathrm{rec}}}z_{ij,\mathrm{AC}}}{4}+
+ \frac{\sum_{j\in S_{\mathrm{men}}}z_{ij,\mathrm{AC}}}{4}\right).
+\end{equation}
+Only participants with complete primary outcomes enter this analysis. Explicit Skips score zero, while missing relevant judgments prevent calculation of the diagnostic score. Equal weighting ensures that both categories contribute equally, although improvements in one category can offset declines in the other.
+
+\paragraph{Fixed-response benchmarks.}
+Given the transfer distribution of four PP, four NP, two PN and two NN cases, always selecting PP or NP achieves 14/24 (58.3\%) accuracy. Always permitting Cooking achieves 8/12 correct judgments. Always permitting or rejecting AskCulinary achieves 50\% accuracy on the balanced brand diagnostic.
+
+\paragraph{Post hoc shortcut analysis.}
+A strategy that permits branded replies and rejects unbranded replies matches 11/12 Cooking reference judgments. Cooking permits eight of nine branded replies and rejects all three unbranded replies. All eleven participants correctly rejected the exception, a branded seller offer (C056). Across the remaining eleven replies, the shortcut achieved 121/121 correct judgments, while participants achieved 110/121. Both therefore achieved 121/132 overall.
+
+Across both communities, the best fixed strategy using only community identity and brand presence achieves 18/24 (75\%) accuracy, compared with participants’ aggregate accuracy of 232/264 (87.9\%). All eleven participants exceeded 4/8 on the AskCulinary brand diagnostic, outperforming constant-response strategies. These comparisons rule out some simple shortcuts as complete explanations of participant performance but do not establish their reasoning on individual cases.
+
+For top-level transfer replies, baseline and contrast-aware participants achieved 63/70 and 69/84 correct judgments, respectively. For nested replies, they achieved 46/50 and 54/60. Both comparisons favored baseline, although reply position varied alongside content.
+
+\paragraph{Material refinement.}
+An initial review identified a potential shortcut: recommendations introduced brand names, whereas contextual mentions repeated names from the question. Four transfer cases were revised before data collection. Each category subsequently contained two cases where the brand appeared in the context and two where it first appeared in the reply.
+
+\paragraph{Relationship between diagnostic and primary outcomes.}
+Let $C_i$ denote accuracy on the sixteen transfer judgments outside the brand diagnostic. Overall transfer accuracy can be expressed as
+\begin{equation*}
+A_i=\frac13 B_i+\frac23 C_i.
+\end{equation*}
+An improvement limited to the brand diagnostic therefore produces one-third of that improvement in overall transfer accuracy. If $C_i$ is constant across participants, the estimated difference and its standard error scale equally. Otherwise, variability in the remaining judgments and their covariance with brand judgments affect statistical precision. I retained overall transfer accuracy as the primary outcome planned before data collection.
+
+\paragraph{Sample size and precision.}
+At $\alpha=.05$, approximately 100 analyzable participants per condition provide 80\% power for a two-sided comparison of independent participant means at an illustrative standardized effect size of 0.40. Future studies should recalculate sample sizes for their selected outcomes, success criteria, allocation design and anticipated attrition.
+
+Table~\ref{tab:precision} shows illustrative interval half-widths for within-condition standard deviations of 0.10 and 0.20. The calculations use 6 degrees of freedom for four participants per condition and 14 for eight participants per condition~\cite{nist}.
+
+\begin{table}[H]
+\caption{Illustrative 95\% confidence interval half-widths in percentage points.}
+\label{tab:precision}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Participants per condition & SD = 0.10 & SD = 0.20\\
+\midrule
+4 & 17.3 & 34.6\\
+8 & 10.7 & 21.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a paired-example study, prespecify balanced accuracy and report both category effects. Set thresholds for recommendation rejection and mention acceptance, control joint error and size the study for both thresholds and attrition. For replications, standardize assistance and prespecify how to analyze incomplete blocks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figures/generated/material_exposure.pdf}
+\caption{Number of disagreement examples selected per assisted target under each policy. Contrast-aware selection increases disagreement coverage on four targets. C087 changes example membership without changing disagreement coverage. Targets are shown in selection order rather than randomized participant presentation order.}
+\Description{Baseline disagreement counts in planning order are 1, 1, 1, 1, 2 and 0. Contrast-aware counts are 2, 1, 2, 2, 2 and 1.}\label{fig:exposure}
+\end{figure}
+
+\begin{thebibliography}{29}
+\bibitem{gaston}
+Olha Wloch, Liam Hebert, Robin Cohen, and Lukasz Golab. 2026.
+GASTON: Graph-Aware Social Transformer for Online Networks.
+arXiv:2602.02524. \url{https://arxiv.org/abs/2602.02524}.
+\bibitem{normvio}
+Chan Young Park, Julia Mendelsohn, Karthik Radhakrishnan, Kinjal Jain,
+Tushar Kanakagiri, David Jurgens, and Yulia Tsvetkov. 2021.
+Detecting Community Sensitive Norm Violations in Online Conversations.
+In \emph{Findings of the Association for Computational Linguistics: EMNLP 2021}, 3386--3397.
+\url{https://doi.org/10.18653/v1/2021.findings-emnlp.288}.
+\bibitem{caselaw}
+Quan Ze Chen and Amy Xian Zhang. 2025.
+Case Law Grounding: Using Precedents to Align Decision-Making for Humans and AI.
+In \emph{Proceedings of the ACM Collective Intelligence Conference}, 226--238.
+\url{https://doi.org/10.1145/3715928.3737487}.
+\bibitem{spica}
+Quan Ze Chen, Kevin Feng, Chan Young Park, and Amy X. Zhang. 2025.
+SPICA: Retrieving Scenarios for Pluralistic In-Context Alignment.
+In \emph{Findings of the Association for Computational Linguistics: ACL 2025}, 748--765.
+\url{https://doi.org/10.18653/v1/2025.findings-acl.41}.
+\bibitem{postguidance}
+Manoel Horta Ribeiro, Robert West, Ryan Lewis, and Sanjay Kairam. 2025.
+Post Guidance for Online Communities.
+\emph{Proceedings of the ACM on Human-Computer Interaction} 9(2), Article CSCW148, 26 pages.
+\url{https://doi.org/10.1145/3711046}.
+\bibitem{mmr}
+Jaime Carbonell and Jade Goldstein. 1998.
+The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries.
+In \emph{Proceedings of SIGIR 1998}, 335--336.
+\url{https://doi.org/10.1145/290941.291025}.
+\bibitem{alfieri}
+Louis Alfieri, Timothy J. Nokes-Malach, and Christian D. Schunn. 2013.
+Learning Through Case Comparisons: A Meta-Analytic Review.
+\emph{Educational Psychologist} 48, 2, 87--113.
+\url{https://doi.org/10.1080/00461520.2013.775712}.
+\bibitem{gentner}
+Dedre Gentner, Jeffrey Loewenstein, and Leigh Thompson. 2003.
+Learning and Transfer: A General Role for Analogical Encoding.
+\emph{Journal of Educational Psychology} 95, 2, 393--408.
+\url{https://doi.org/10.1037/0022-0663.95.2.393}.
+\bibitem{schwartz}
+Daniel L. Schwartz and John D. Bransford. 1998.
+A Time for Telling.
+\emph{Cognition and Instruction} 16, 4, 475--522.
+\url{https://doi.org/10.1207/s1532690xci1604_4}.
+\bibitem{aguinis}
+Herman Aguinis and Kyle J. Bradley. 2014.
+Best Practice Recommendations for Designing and Implementing Experimental Vignette Methodology Studies.
+\emph{Organizational Research Methods} 17, 4, 351--371.
+\url{https://doi.org/10.1177/1094428114547952}.
+\bibitem{liao}
+Q. Vera Liao, Daniel Gruen, and Sarah Miller. 2020.
+Questioning the AI: Informing Design Practices for Explainable AI User Experiences.
+In \emph{Proceedings of CHI 2020}, 1--15.
+\url{https://doi.org/10.1145/3313831.3376590}.
+\bibitem{bansal}
+Gagan Bansal, Tongshuang Wu, Joyce Zhou, Raymond Fok, Besmira Nushi,
+Ece Kamar, Marco Tulio Ribeiro, and Daniel S. Weld. 2021.
+Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance.
+In \emph{Proceedings of CHI 2021}, 1--16.
+\url{https://doi.org/10.1145/3411764.3445717}.
+\bibitem{holt}
+Charles A. Holt and Sean P. Sullivan. 2023.
+Permutation Tests for Experimental Data.
+\emph{Experimental Economics} 26, 4, 775--812.
+\url{https://doi.org/10.1007/s10683-023-09799-6}.
+\bibitem{hesterberg}
+Tim C. Hesterberg. 2015.
+What Teachers Should Know About the Bootstrap: Resampling in the Undergraduate Statistics Curriculum.
+\emph{The American Statistician} 69, 4, 371--386.
+\url{https://doi.org/10.1080/00031305.2015.1089789}.
+\bibitem{westfall}
+Jacob Westfall, Charles M. Judd, and David A. Kenny. 2015.
+Replicating Studies in Which Samples of Participants Respond to Samples of Stimuli.
+\emph{Perspectives on Psychological Science} 10, 3, 390--399.
+\url{https://doi.org/10.1177/1745691614564879}.
+
+\bibitem{matias}
+J. Nathan Matias. 2019.
+Preventing Harassment and Increasing Group Participation through Social Norms in 2,190 Online Science Discussions.
+\emph{Proceedings of the National Academy of Sciences} 116, 20, 9785--9789.
+\url{https://doi.org/10.1073/pnas.1813486116}.
+\bibitem{jhaver2019}
+Shagun Jhaver, Amy Bruckman, and Eric Gilbert. 2019.
+Does Transparency in Moderation Really Matter?: User Behavior After Content Removal Explanations on Reddit.
+\emph{Proceedings of the ACM on Human-Computer Interaction} 3, CSCW, Article 150, 27 pages.
+\url{https://doi.org/10.1145/3359252}.
+\bibitem{bystanders}
+Shagun Jhaver, Himanshu Rathi, and Koustuv Saha. 2024.
+Bystanders of Online Moderation: Examining the Effects of Witnessing Post-Removal Explanations.
+In \emph{Proceedings of CHI 2024}, Article 191, 1--9.
+\url{https://doi.org/10.1145/3613904.3642204}.
+\bibitem{embeddinggemma}
+Google DeepMind. 2025.
+EmbeddingGemma Model Card: google/embeddinggemma-300m.
+\url{https://huggingface.co/google/embeddinggemma-300m}.
+\bibitem{nist}
+NIST/SEMATECH. n.d.
+Critical Values of the Student's t Distribution.
+\emph{e-Handbook of Statistical Methods}, Section 1.3.6.7.2.
+\url{https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm}.
+
+\bibitem{hiddenrules}
+Eshwar Chandrasekharan, Mattia Samory, Shagun Jhaver, Hunter Charvat,
+Amy Bruckman, Cliff Lampe, Jacob Eisenstein, and Eric Gilbert. 2018.
+The Internet's Hidden Rules: An Empirical Study of Reddit Norm Violations at Micro, Meso, and Macro Scales.
+\emph{Proceedings of the ACM on Human-Computer Interaction} 2, CSCW, Article 32, 25 pages.
+\url{https://doi.org/10.1145/3274301}.
+\bibitem{fiesler}
+Casey Fiesler, Jialun Jiang, Joshua McCann, Kyle Frye, and Jed R. Brubaker. 2018.
+Reddit Rules! Characterizing an Ecosystem of Governance.
+In \emph{Proceedings of ICWSM 2018}, 72--81.
+\url{https://doi.org/10.1609/icwsm.v12i1.15033}.
+\bibitem{zhu}
+Xiaojin Zhu. 2015.
+Machine Teaching: An Inverse Problem to Machine Learning and an Approach Toward Optimal Education.
+In \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 29(1), 4083--4087.
+\url{https://doi.org/10.1609/aaai.v29i1.9761}.
+\bibitem{singla}
+Adish Singla, Ilija Bogunovic, Gabor Bartok, Amin Karbasi, and Andreas Krause. 2014.
+Near-Optimally Teaching the Crowd to Classify.
+In \emph{Proceedings of ICML 2014}, PMLR 32(2), 154--162.
+\url{https://proceedings.mlr.press/v32/singla14.html}.
+\bibitem{caiexamples}
+Carrie J. Cai, Jonas Jongejan, and Jess Holbrook. 2019.
+The Effects of Example-Based Explanations in a Machine Learning Interface.
+In \emph{Proceedings of IUI 2019}, 258--262.
+\url{https://doi.org/10.1145/3301275.3302289}.
+\bibitem{kornell}
+Nate Kornell and Robert A. Bjork. 2008.
+Learning Concepts and Categories: Is Spacing the ``Enemy of Induction''?
+\emph{Psychological Science} 19, 6, 585--592.
+\url{https://doi.org/10.1111/j.1467-9280.2008.02127.x}.
+\bibitem{redditauto}
+Reddit. 2026.
+Automoderator. \emph{Reddit Help}. Updated 8 October 2026.
+\url{https://support.reddithelp.com/hc/en-us/articles/15484574206484-Automoderator}.
+\bibitem{redditguidance}
+Reddit. 2026.
+Automations: Post \& Comment Guidance Set-Up. \emph{Reddit Help}. Updated 12 November 2026.
+\url{https://support.reddithelp.com/hc/en-us/articles/17625458521748-Automations-Post-Comment-Guidance-Set-Up}.
+\bibitem{mozannar}
+Hussein Mozannar, Arvind Satyanarayan, and David Sontag. 2022.
+Teaching Humans When to Defer to a Classifier via Exemplars.
+In \emph{Proceedings of the AAAI Conference on Artificial Intelligence} 36(5), 5323--5331.
+\url{https://doi.org/10.1609/aaai.v36i5.20469}.
+\bibitem{kiesler}
+Sara Kiesler, Robert Kraut, Paul Resnick, and Aniket Kittur. 2012.
+Regulating Behavior in Online Communities. In \emph{Building Successful Online Communities: Evidence-Based Social Design}. MIT Press.
+\url{https://www.cs.cmu.edu/~kiesler/publications/2011/2011_regulating-behavior-online-communities.pdf}.
+\bibitem{gurkan}
+Necdet Gürkan and Jordan W. Suchow. 2022.
+Learning and Enforcing a Cultural Consensus in Online Communities.
+In \emph{Proceedings of the 44th Annual Conference of the Cognitive Science Society}, 1152--1159.
+\url{https://escholarship.org/uc/item/7xp9m409}.
+\bibitem{pradhan}
+Vivek Krishna Pradhan, Mike Schaekermann, and Matthew Lease. 2022.
+In Search of Ambiguity: A Three-Stage Workflow Design to Clarify Annotation Guidelines for Crowd Workers.
+\emph{Frontiers in Artificial Intelligence} 5, Article 828187.
+\url{https://doi.org/10.3389/frai.2022.828187}.
+\end{thebibliography}
+\end{document}

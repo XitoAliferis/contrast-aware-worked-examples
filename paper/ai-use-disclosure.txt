@@ -1,0 +1,8 @@
+CS 889 final project | AI-use disclosure
+Xristopher Aliferis
+
+I gave Codex my interpretation of readings and course requirements and asked it to check my reasoning. It helped me build and debug the study website, review and format study materials I had written, including Markdown tables. I verified every suggested edit myself and implemented them myself.
+
+I used Codex and Claude Code separately to review my paper, video and study materials against the course rubric and the instructor’s feedback. Codex helped revise the paper, check calculations and summarize transcripts.
+
+AI helped draft candidate reference judgments for both communities. I evaluated all 58 cases under both sets of rules and established the final scoring key.

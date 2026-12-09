@@ -1,0 +1,96 @@
+{
+  "release": "study-49bfb309f7099f55",
+  "eligible_counts": {
+    "C086": 19,
+    "C087": 19,
+    "C088": 19,
+    "C089": 19,
+    "C090": 19,
+    "C091": 19
+  },
+  "advertising_anchors": {
+    "C086": "C034",
+    "C087": "C020"
+  },
+  "feasible_triples": 2493,
+  "policies": {
+    "baseline": {
+      "certified_rounded_objective": 8.284839,
+      "tie_index_sum": 5793,
+      "orders": {
+        "C086": [
+          "C094",
+          "C013",
+          "C034"
+        ],
+        "C087": [
+          "C020",
+          "C093",
+          "C040"
+        ],
+        "C088": [
+          "C017",
+          "C032",
+          "C098"
+        ],
+        "C089": [
+          "C080",
+          "C015",
+          "C028"
+        ],
+        "C090": [
+          "C018",
+          "C025",
+          "C096"
+        ],
+        "C091": [
+          "C033",
+          "C082",
+          "C038"
+        ]
+      },
+      "matches_stimuli": true
+    },
+    "contrast_aware": {
+      "certified_rounded_objective": 9.071753,
+      "tie_index_sum": 6115,
+      "orders": {
+        "C086": [
+          "C022",
+          "C035",
+          "C034"
+        ],
+        "C087": [
+          "C040",
+          "C012",
+          "C020"
+        ],
+        "C088": [
+          "C017",
+          "C094",
+          "C098"
+        ],
+        "C089": [
+          "C080",
+          "C093",
+          "C028"
+        ],
+        "C090": [
+          "C018",
+          "C025",
+          "C096"
+        ],
+        "C091": [
+          "C033",
+          "C083",
+          "C038"
+        ]
+      },
+      "matches_stimuli": true
+    }
+  },
+  "source_sha256": {
+    "numeric_inputs.json": "298a06a131299937aedd78443ddef7a54ffc0e4b45b935675e37cdf178419d6f",
+    "stimuli.json": "4f2700774f229572f20dc310abf6985080bfb360afab3be50d9ca31a2c9d85ac"
+  }
+}

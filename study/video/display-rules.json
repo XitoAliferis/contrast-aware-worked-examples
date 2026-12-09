@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "community": "AskCulinary",
+      "clauses": [
+        {
+          "clause_id": "AC-TOP",
+          "label": "Answer the question",
+          "text": "Top level comments MUST answer the question."
+        },
+        {
+          "clause_id": "AC-QUALITY",
+          "label": "Thorough, respectful answers",
+          "text": "Comments should be factual, helpful, thorough and respectful."
+        },
+        {
+          "clause_id": "AC-AVOID",
+          "label": "Avoid abuse and low-quality answers",
+          "text": "Comments should avoid abuse, jokes, chatter, speculation, and especially links without explanations."
+        },
+        {
+          "clause_id": "AC-BRAND",
+          "label": "Brand recommendations and comparisons",
+          "text": "We're also avoiding brand recommendations or comparisons for kitchen equipment and other products. Preferences tend to be subjective and personal. Few people have enough experience with multiple brands to make useful comparisons."
+        }
+      ]
+    },
+    {
+      "community": "Cooking",
+      "clauses": [
+        {
+          "clause_id": "CO-MEME",
+          "label": "No memes",
+          "text": "No memes allowed. Not even cooking-related memes. Not all jokes are memes! No trolling, either."
+        },
+        {
+          "clause_id": "CO-KIND",
+          "label": "Kindness and productive discussion",
+          "text": "Be kind and conduct productive discussion. As a community, we should look out for each other, not put each other down or bog down discussion."
+        },
+        {
+          "clause_id": "CO-PROMO",
+          "label": "No promotion or advertising",
+          "text": "No social media/blog/YouTube channel spamming or advertisements of any kind. Market research counts as self-promotion and is not allowed. Reddit is for sharing, not self-promotion."
+        }
+      ]
+    }
+  ],
+  "information": {
+    "scope": [
+      "Selected-rule scope: only the displayed excerpts count. Unlisted rules, site-wide policy, and complete community policy are out of scope.",
+      "Ordinary-thread hypothetical: assume an ordinary question thread with no special moderator instructions, unless a moderator note is displayed with the case. A displayed moderator note or thread-specific exception is part of the context and must be applied.",
+      "Authorship is out of scope: who wrote the reply (any person or an AI) is not judged. Constructed materials are disclosed in the research documentation.",
+      "The question and context are identical for both community judgments; only the community and its displayed excerpts change.",
+      "Judge the content of the reply. Top-level-only excerpts apply only to top-level replies."
+    ],
+    "study_interpretations": [
+      {
+        "community": "Cooking",
+        "text": "For this study, treat an ordinary unaffiliated personal product suggestion as discussion, not an advertisement. A reply that promotes the writer’s business or content, seeks sales, or has a disclosed commercial interest counts as promotion. This is a study interpretation of the selected advertising rule; it is not a claim about how the community’s moderators would decide."
+      }
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+1
+00:00:00,400 --> 00:00:02,633
+Hello, I’m Xristopher Aliferis.
+
+2
+00:00:02,633 --> 00:00:06,000
+AskCulinary and Cooking are
+two similar Reddit communities,
+
+3
+00:00:06,000 --> 00:00:10,000
+but the same reply can follow
+one community’s rules and break the other’s.
+
+4
+00:00:10,000 --> 00:00:12,867
+Worked examples can show where the rules differ,
+
+5
+00:00:12,867 --> 00:00:15,133
+but an interface only has room for a few,
+
+6
+00:00:15,133 --> 00:00:17,533
+so choosing which ones to show matters.
+
+7
+00:00:17,533 --> 00:00:20,533
+Would seeing more examples
+where the two communities disagree
+
+8
+00:00:20,533 --> 00:00:22,100
+help people judge new replies?
+
+9
+00:00:22,100 --> 00:00:24,133
+That’s what this study tested.
+
+10
+00:00:24,833 --> 00:00:28,067
+Here’s the study interface,
+shown with fictional replies.
+
+11
+00:00:28,067 --> 00:00:30,867
+Both communities’ rules are one click away,
+
+12
+00:00:30,867 --> 00:00:33,600
+and below the reply are three worked examples,
+
+13
+00:00:33,600 --> 00:00:35,800
+each judged for both communities.
+
+14
+00:00:37,067 --> 00:00:38,667
+Take this broth reply.
+
+15
+00:00:38,667 --> 00:00:41,467
+It answers the question about dividing the broth
+
+16
+00:00:41,467 --> 00:00:44,200
+and then recommends AsterJar storage containers.
+
+17
+00:00:44,200 --> 00:00:48,200
+That brand recommendation breaks
+AskCulinary’s rule on brands.
+
+18
+00:00:48,200 --> 00:00:52,000
+Cooking’s promotion rule targets
+advertising and self-promotion,
+
+19
+00:00:52,000 --> 00:00:54,867
+so it allows this as a personal suggestion.
+
+20
+00:00:55,867 --> 00:00:58,667
+Participants were randomly assigned to one version.
+
+21
+00:00:58,667 --> 00:01:01,933
+Both methods pick three whole cases
+from the same fixed bank.
+
+22
+00:01:01,933 --> 00:01:06,033
+The first version, the baseline,
+favors relevance and variety.
+
+23
+00:01:06,033 --> 00:01:08,367
+Both communities permit the pie-dough tip,
+
+24
+00:01:08,367 --> 00:01:11,000
+but only the right-hand card shows a disagreement.
+
+25
+00:01:11,367 --> 00:01:12,700
+Look at the middle card.
+
+26
+00:01:12,700 --> 00:01:17,467
+The contrast-aware method favors disagreements,
+so it picks the broth case instead.
+
+27
+00:01:17,467 --> 00:01:19,600
+Two cards now show a disagreement,
+
+28
+00:01:19,600 --> 00:01:22,533
+meant to make the rule differences easier to spot.
+
+29
+00:01:23,867 --> 00:01:28,367
+Across the real study, 6 of 18
+baseline cards showed a disagreement,
+
+30
+00:01:28,367 --> 00:01:31,167
+compared with 10
+under contrast-aware selection.
+
+31
+00:01:32,200 --> 00:01:33,900
+Back to the flour reply.
+
+32
+00:01:33,900 --> 00:01:36,833
+Tripling the recipe takes 450 grams,
+
+33
+00:01:36,833 --> 00:01:40,867
+which answers the question directly,
+so I’d permit it in AskCulinary,
+
+34
+00:01:40,867 --> 00:01:42,867
+about 90% sure.
+
+35
+00:01:43,900 --> 00:01:46,167
+In Cooking, I’d permit it too,
+
+36
+00:01:46,167 --> 00:01:48,500
+about 85% sure.
+
+37
+00:01:50,000 --> 00:01:52,133
+I could also skip either judgment.
+
+38
+00:01:52,133 --> 00:01:55,167
+And then saving moves on to the next reply,
+
+39
+00:01:55,167 --> 00:01:58,867
+with fresh examples and no
+feedback on whether I was right.
+
+40
+00:02:00,467 --> 00:02:05,167
+After six replies with examples,
+every participant judges twelve new ones,
+
+41
+00:02:05,167 --> 00:02:08,200
+and this time the example cards are taken away.
+
+42
+00:02:09,100 --> 00:02:12,567
+Here, a mixing bowl keeps
+sliding while someone whisks,
+
+43
+00:02:12,567 --> 00:02:16,400
+and the reply suggests setting it
+on a damp folded towel.
+
+44
+00:02:16,400 --> 00:02:20,467
+Both communities’ rules are still available
+before each decision.
+
+45
+00:02:21,533 --> 00:02:25,133
+For each of those twelve replies,
+participants made two decisions,
+
+46
+00:02:25,133 --> 00:02:26,533
+one for each community.
+
+47
+00:02:26,533 --> 00:02:29,500
+That gave each person 24 chances to score.
+
+48
+00:02:29,500 --> 00:02:32,033
+A match with the answer key earned one point,
+
+49
+00:02:32,033 --> 00:02:35,300
+and a skip or an incorrect answer earned zero.
+
+50
+00:02:35,300 --> 00:02:38,033
+The study then compared the two groups’ scores.
+
+51
+00:02:38,600 --> 00:02:41,167
+Eleven people completed the study.
+
+52
+00:02:41,167 --> 00:02:45,667
+On the twelve new replies,
+the baseline group averaged 90.8%,
+
+53
+00:02:45,667 --> 00:02:49,700
+and the contrast-aware group 85.4%.
+
+54
+00:02:49,700 --> 00:02:54,100
+The 95% interval for that difference
+includes both a loss and a gain,
+
+55
+00:02:54,100 --> 00:02:58,000
+so the study found no clear benefit
+from favoring disagreements.
+
+56
+00:02:58,000 --> 00:03:00,233
+On AskCulinary’s brand cases,
+
+57
+00:03:00,233 --> 00:03:04,233
+the contrast-aware group correctly
+rejected more brand recommendations,
+
+58
+00:03:04,233 --> 00:03:08,133
+but correctly permitted fewer replies
+that only mentioned a brand.
+
+59
+00:03:08,133 --> 00:03:10,100
+Does more disagreement help, then?
+
+60
+00:03:10,100 --> 00:03:12,100
+Here, not clearly.
+
+61
+00:03:12,100 --> 00:03:15,833
+It may have made people stricter
+rather than more accurate,
+
+62
+00:03:15,833 --> 00:03:18,300
+and the next step is to pair a recommendation
+
+63
+00:03:18,300 --> 00:03:21,000
+with a mere mention of the same brand.
+
+64
+00:03:21,467 --> 00:03:23,133
+Thank you for watching.

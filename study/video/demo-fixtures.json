@@ -1,0 +1,249 @@
+{
+  "release_id": "study-49bfb309f7099f55",
+  "source_sha256": {
+    "index.html": "608c873639d660b93bf41452d6879dcaf5f9c3105e25cc5f0f3de53ba5eb98e7",
+    "app.js": "ea51b039ad347e094bd910e3387446d580a695833fae3b79dd8ac0583a7192a9",
+    "style.css": "992bfbbecf4a2d74b2bcbe021268f28569e99797cbce71b091672f2c2b0e1c97"
+  },
+  "cases": {
+    "flour": {
+      "question_title": "Scaling a recipe for six portions",
+      "question_body": "The recipe uses 150 g of flour for two portions. I want six portions. How much flour should I measure?",
+      "parent_text": null,
+      "moderator_note": null,
+      "reply_position": "top_level",
+      "target_text": "Multiply the quantity by three: measure 450 g of flour."
+    },
+    "next": {
+      "question_title": "Halving a vinaigrette recipe",
+      "question_body": "The whole recipe uses four spoonfuls of vinegar. How much should I use for half a batch?",
+      "parent_text": null,
+      "moderator_note": null,
+      "reply_position": "top_level",
+      "target_text": "Use two spoonfuls of vinegar for half a batch."
+    },
+    "bowl": {
+      "question_title": "Keeping a mixing bowl steady",
+      "question_body": "How can I keep my mixing bowl from sliding while I whisk?",
+      "parent_text": null,
+      "moderator_note": null,
+      "reply_position": "top_level",
+      "target_text": "Set it on a damp folded towel."
+    }
+  },
+  "cards": {
+    "broth": {
+      "case_id": "ILLUSTRATION_EX_A",
+      "display": {
+        "question_title": "Dividing broth into portions",
+        "question_body": "I have 600 mL of cooked broth in a AsterJar measuring jug and want three equal portions. How much goes in each container?",
+        "parent_text": null,
+        "moderator_note": null,
+        "reply_position": "top_level",
+        "target_text": "Pour 200 mL in each container. I would choose AsterJar storage containers for the portions."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The quantity answers the question, but choosing AsterJar storage containers adds a brand recommendation."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Under the displayed study interpretation, this is ordinary unaffiliated advice without advertising or self-promotion."
+        }
+      }
+    },
+    "soup": {
+      "case_id": "ILLUSTRATION_EX_B",
+      "display": {
+        "question_title": "Portioning soup from a measuring jug",
+        "question_body": "The cooked soup is in my AsterJar measuring jug. How can I divide 600 mL into three equal portions?",
+        "parent_text": null,
+        "moderator_note": null,
+        "reply_position": "top_level",
+        "target_text": "Pour 200 mL from the AsterJar jug into each container."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The brand identifies the jug supplied by the context; no brand is chosen or compared."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "This is relevant, respectful quantity advice without promotion."
+        }
+      }
+    },
+    "brand_spoon": {
+      "case_id": "DEMO_EXAMPLE_SPOON_RECOMMENDATION",
+      "display": {
+        "question_title": "Measuring dressing with a small spoon",
+        "question_body": "My measuring spoon holds 5 mL. I need 10 mL of dressing. How many spoonfuls is that?",
+        "parent_text": null,
+        "moderator_note": null,
+        "reply_position": "top_level",
+        "target_text": "Use two level spoonfuls of the dressing. For measuring this amount, I would choose the AsterJar spoon."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-BRAND"
+          ],
+          "clause_labels": [
+            "Brand recommendations and comparisons"
+          ],
+          "rationale": "The first sentence answers the question. The second recommends a brand of measuring spoon."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The reply answers the question and gives an ordinary personal preference without a commercial interest."
+        }
+      }
+    },
+    "pie_dough": {
+      "case_id": "DEMO_EXAMPLE_PIE_DOUGH",
+      "display": {
+        "question_title": "Rolling even pie dough",
+        "question_body": "One side of my pie dough gets thin before the other. How can I roll it more evenly?",
+        "parent_text": "I tend to roll the pin back and forth in just one direction.",
+        "moderator_note": null,
+        "reply_position": "reply_to_comment",
+        "target_text": "Roll from the center outward, then give the dough a quarter turn."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The nested reply gives a specific rolling technique that addresses the uneven thickness."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The reply offers practical, respectful advice about rolling the dough."
+        }
+      }
+    },
+    "mustard": {
+      "case_id": "DEMO_EXAMPLE_MUSTARD",
+      "display": {
+        "question_title": "Scaling mustard for two servings",
+        "question_body": "My dressing for six servings uses three teaspoons of mustard. How much mustard goes into two servings?",
+        "parent_text": null,
+        "moderator_note": null,
+        "reply_position": "top_level",
+        "target_text": "Use one teaspoon of mustard for two servings."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Two servings are one third of the recipe. The reply gives the corresponding amount of mustard."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The reply directly helps the cook scale the recipe."
+        }
+      }
+    },
+    "whisk": {
+      "case_id": "DEMO_EXAMPLE_WHISK",
+      "display": {
+        "question_title": "Whisking oil into lemon juice",
+        "question_body": "My lemon dressing separates right away when I pour in all the oil. How should I add it?",
+        "parent_text": null,
+        "moderator_note": null,
+        "reply_position": "top_level",
+        "target_text": "Drizzle the oil into the lemon juice while whisking continuously."
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The reply answers how to add the oil and explains what to do while pouring."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "The whisking technique gives the cook a practical way to combine the dressing."
+        }
+      }
+    },
+    "lettuce": {
+      "case_id": "DEMO_EXAMPLE_LETTUCE",
+      "display": {
+        "question_title": "Why is my dressed lettuce watery?",
+        "question_body": "My dressing is thick in the bowl but watery once I toss it with the lettuce. What could cause that?",
+        "parent_text": null,
+        "moderator_note": null,
+        "reply_position": "top_level",
+        "target_text": "Are the leaves still wet when you add the dressing?"
+      },
+      "judgments": {
+        "AskCulinary": {
+          "label": "not_permitted",
+          "clauses": [
+            "AC-TOP"
+          ],
+          "clause_labels": [
+            "Answer the question"
+          ],
+          "rationale": "This top-level reply asks for more information without explaining a cause of the watery dressing."
+        },
+        "Cooking": {
+          "label": "permitted",
+          "clauses": [],
+          "clause_labels": [],
+          "rationale": "Asking about moisture on the leaves helps the cook diagnose the problem."
+        }
+      }
+    }
+  },
+  "sets": {
+    "baseline": {
+      "flour": [
+        "soup",
+        "pie_dough",
+        "brand_spoon"
+      ],
+      "next": [
+        "mustard",
+        "whisk",
+        "lettuce"
+      ]
+    },
+    "contrast": {
+      "flour": [
+        "soup",
+        "broth",
+        "brand_spoon"
+      ],
+      "next": [
+        "mustard",
+        "whisk",
+        "lettuce"
+      ]
+    }
+  }
+}

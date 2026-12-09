@@ -1,0 +1,53 @@
+Online Participant Information
+
+Same Comment, Different Community   |   University of Waterloo CS 889
+
+Xristopher Aliferis, student researcher, xaliferi@uwaterloo.ca. Dr. Jian Zhao, course instructor, jianzhao@uwaterloo.ca.
+
+Why we are inviting you
+
+This study looks at how people use rules and examples to make decisions about short replies in online cooking discussions. You can take part if you are 18 or older, can comfortably read the English materials, and can use a laptop or desktop browser. Please tell me if you took part before or saw the specific cases or answers. General familiarity with cooking or the communities is welcome.
+
+What you would do
+
+We will meet one-to-one in Microsoft Teams. Please allow up to 45 minutes, including an optional 5–15-minute discussion after the task. You will read the study information and have a chance to ask questions before deciding whether to take part.
+
+You will use the study site in your own browser. You will read selected rules from AskCulinary and Cooking, two Reddit communities. For each reply, you will decide whether each community permits it and rate your confidence. The site starts with two practice replies, then shows six replies with examples and twelve new replies with the rules available. The final on-screen questions are optional. I can help with the controls or any technical trouble.
+
+Your choices and possible discomfort
+
+Taking part is voluntary. You can skip a judgment or question, take a break, or stop without penalty. Some replies include personal insults about cooking ability. They are used as discussion material. Reading or using a computer may also be tiring. There is no payment or course credit for taking part.
+
+What the site collects
+
+You will open the site in your own browser over HTTPS. The temporary site uses Cloudflare to forward requests to University of Waterloo computing infrastructure. Cloudflare handles the connection and responses in transit. The study app stores the coded responses in restricted University of Waterloo storage.
+
+The site stores your task answers, confidence, timing, condition assignment, example IDs, any questions you choose to answer, and some events such as opening a rule panel. These records use a study code. Please keep names or contact details out of text answers. Audio, video, and screen recording stay off throughout the session.
+
+Consent and Your Data
+
+Same Comment, Different Community   |   Online study
+
+How you agree to take part
+
+After you read this information and ask any questions, I will ask if you agree to participate and will document your verbal choice. The site will also ask you to acknowledge the information before practice. You keep your legal rights when you agree to take part.
+
+Optional discussion and transcription
+
+After the task, you may choose to discuss what you used to decide and what was clear or confusing. I can take short coded notes. If you separately agree to transcription, I will turn on built-in Teams transcription for that discussion only. Teams processes speech into text and may include display names and timestamps. You can ask me to stop transcription at any time. You can participate and have the discussion using coded notes without agreeing to a transcript.
+
+Storage and confidentiality
+
+I will store coded answers and any notes in restricted University of Waterloo storage. Consent records and contact details are stored separately. If you agree to transcription, the Teams copy is created in the meeting organizer’s University OneDrive. I will make a study-coded copy, remove names and identifying details from it, and remove the platform copy after checking the coded copy, subject to University backup and retention settings. Access to the study records is limited to the researcher and course instructor.
+
+Coded study records are retained for at least one year after the study and removed from active storage when they are no longer needed. Reports present combined results and paraphrased feedback. Internet transmission carries privacy risks even when a service uses safeguards.
+
+Questions and withdrawal
+
+You can use Withdraw while the task is open or email xaliferi@uwaterloo.ca with your study code while records are held. I will remove your coded answers and linked notes or transcript from active study records and controlled exports. A minimal coded allocation record and the separate consent record are retained as required. You can save your study code and the contact information on the closing page. Combined findings already shared cannot be withdrawn.
+
+For questions about your rights as a participant, contact the University of Waterloo Office of Research Ethics at reb@uwaterloo.ca, 519-888-4440, or 1-833-643-2379.
+
+Course ethics coverage
+
+This CS 889 course study is covered by University of Waterloo Research Ethics Board clearance REB #45836. The course instructor confirmed coverage for the two-condition study and addressed Teams transcription of feedback with explicit consent.

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this research project using the following metadata."
+title: "Do Contrast-Aware Worked Examples Help People Apply Subreddit Rules to New Replies? A Fixed-Budget Comparison of Two Worked-Example Selection Policies"
+authors:
+  - family-names: Aliferis
+    given-names: Xristopher
+    affiliation: University of Waterloo
+repository-code: "https://github.com/XitoAliferis/contrast-aware-worked-examples"
+date-released: "2026-12-08"
+keywords:
+  - human-computer interaction
+  - worked examples
+  - online communities
+  - machine teaching

@@ -1,0 +1,44 @@
+COOKING STUDY WALKTHROUGH
+Transcript of Xristopher Aliferis’s recorded narration
+
+Reader’s note on the participant count (not spoken)
+At 02:39, eleven refers to the five baseline participants and six contrast-aware participants in the main comparison. The paper reports one additional baseline session separately. That participant resumed at the first scored reply after practice.
+
+00:00
+Hello, I’m Xristopher Aliferis. AskCulinary and Cooking are two similar Reddit communities, but the same reply can follow one community’s rules and break the other’s. Worked examples can show where the rules differ, but an interface only has room for a few, so choosing which ones to show matters. Would seeing more examples where the two communities disagree help people judge new replies? That’s what this study tested.
+
+00:24
+Here’s the study interface, shown with fictional replies. Both communities’ rules are one click away, and below the reply are three worked examples, each judged for both communities.
+
+00:37
+Take this broth reply. It answers the question about dividing the broth and then recommends AsterJar storage containers. That brand recommendation breaks AskCulinary’s rule on brands. Cooking’s promotion rule targets advertising and self-promotion, so it allows this as a personal suggestion.
+
+00:55
+Participants were randomly assigned to one version. Both methods pick three whole cases from the same fixed bank. The first version, the baseline, favors relevance and variety. Both communities permit the pie-dough tip, but only the right-hand card shows a disagreement.
+
+01:11
+Look at the middle card. The contrast-aware method favors disagreements, so it picks the broth case instead. Two cards now show a disagreement, meant to make the rule differences easier to spot.
+
+01:23
+Across the real study, 6 of 18 baseline cards showed a disagreement, compared with 10 under contrast-aware selection.
+
+01:32
+Back to the flour reply. Tripling the recipe takes 450 grams, which answers the question directly, so I’d permit it in AskCulinary, about 90% sure. In Cooking, I’d permit it too, about 85% sure. I could also skip either judgment. And then saving moves on to the next reply, with fresh examples and no feedback on whether I was right.
+
+02:00
+After six replies with examples, every participant judges twelve new ones, and this time the example cards are taken away.
+
+02:09
+Here, a mixing bowl keeps sliding while someone whisks, and the reply suggests setting it on a damp folded towel. Both communities’ rules are still available before each decision.
+
+02:21
+For each of those twelve replies, participants made two decisions, one for each community. That gave each person 24 chances to score. A match with the answer key earned one point, and a skip or an incorrect answer earned zero. The study then compared the two groups’ scores.
+
+02:38
+Eleven people completed the study. On the twelve new replies, the baseline group averaged 90.8%, and the contrast-aware group 85.4%. The 95% interval for that difference includes both a loss and a gain, so the study found no clear benefit from favoring disagreements.
+
+02:58
+On AskCulinary’s brand cases, the contrast-aware group correctly rejected more brand recommendations, but correctly permitted fewer replies that only mentioned a brand. Does more disagreement help, then? Here, not clearly.
+
+03:12
+It may have made people stricter rather than more accurate, and the next step is to pair a recommendation with a mere mention of the same brand. Thank you for watching.

@@ -1,0 +1,8 @@
+{
+  "source_url": "https://mirrors.ctan.org/fonts/inconsolata.zip",
+  "archive_sha256": "0834ebaa6a08429055cc7373e875d09cae8f4f6e184f0524ebad7142af73ca3c",
+  "license_urls": [
+    "https://www.apache.org/licenses/LICENSE-2.0.txt"
+  ],
+  "notes": "Public unchanged Inconsolata zi4 face files copied from indexed Tectonic bundle; CTAN README identifies regular SIL OFL and bold Apache2; optional relative font binding in main.tex."
+}
